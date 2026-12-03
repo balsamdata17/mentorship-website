@@ -3297,3 +3297,198 @@ body.balsam-page { overflow-x: clip; }
   animation-delay: 0s !important;
 }
 .challenge-grid article { transition-delay: 0s !important; }
+
+/* ==========================================================================
+   v2.0.0 — Section 3 redesign + mobile/tablet banner fix
+   ========================================================================== */
+
+/* ---------- Section 3: "How We Help Transform Your Business" ---------- */
+.approach-section { position: relative; overflow: hidden; background: #fdfcfb; padding: clamp(48px, 5vw, 84px) 0; }
+.approach-section::before { content: ""; position: absolute; top: -12vw; right: -8vw; width: 30vw; height: 30vw; border-radius: 50%; background: radial-gradient(circle at 30% 70%, #fde3d0, #fff1e6 70%); opacity: .9; pointer-events: none; }
+.approach-section::after { content: ""; position: absolute; bottom: -12vw; left: -8vw; width: 28vw; height: 22vw; border-radius: 50%; background: #fff0e5; pointer-events: none; }
+.approach-section .container { position: relative; z-index: 1; }
+
+.approach-grid { display: grid; grid-template-columns: .85fr 1.15fr; column-gap: clamp(20px, 4vw, 64px); row-gap: clamp(22px, 3vw, 40px); align-items: center; }
+.approach-head { grid-column: 1 / -1; }
+.approach-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(12px, 1.6vw, 22px); color: #23262b; font-size: clamp(12px, 1.2vw, 17px); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.approach-eyebrow span { width: clamp(28px, 3.6vw, 48px); height: 3px; border-radius: 2px; background: #f45a06; }
+.approach-head h2 { margin: 0 0 clamp(10px, 1.2vw, 18px); color: #17191d; font: 800 clamp(30px, 4.4vw, 62px)/1.08 var(--heading-font); letter-spacing: -.025em; }
+.approach-head p { max-width: 36em; margin: 0; color: #4a4d53; font-size: clamp(14px, 1.4vw, 20px); line-height: 1.6; }
+
+/* timeline */
+.approach-steps { position: relative; grid-column: 2; grid-row: 2; margin: 0; padding: 0; list-style: none; }
+.approach-steps::before { content: ""; position: absolute; left: 13px; top: 8%; bottom: 8%; width: 3px; border-radius: 2px; background: #e6e2dd; }
+.approach-steps li { position: relative; display: grid; grid-template-columns: 28px auto minmax(0, 1fr); align-items: center; column-gap: clamp(12px, 1.8vw, 26px); }
+.approach-steps .dot { width: 20px; height: 20px; justify-self: center; border: 3px solid #f45a06; border-radius: 50%; background: #fff; z-index: 1; }
+.step-tile { display: grid; place-items: center; width: clamp(54px, 6.6vw, 92px); height: clamp(54px, 6.6vw, 92px); margin: clamp(6px, .8vw, 12px) 0; border-radius: clamp(14px, 1.7vw, 22px); background: #f6f3ef; }
+.step-tile i { color: #f45a06; font-size: clamp(24px, 3vw, 42px); line-height: 1; }
+.step-text { padding: clamp(10px, 1.3vw, 20px) 0; }
+.approach-steps li:not(:last-child) .step-text { border-bottom: 1px solid #e4e0db; }
+.step-text h3 { margin: 0 0 4px; color: #17191d; font: 700 clamp(15px, 1.8vw, 26px)/1.25 var(--heading-font); letter-spacing: -.01em; }
+.step-text p { margin: 0; color: #55585e; font-size: clamp(12.5px, 1.2vw, 17px); line-height: 1.5; }
+
+/* photo */
+.approach-visual { grid-column: 1; grid-row: 2; position: relative; width: 100%; aspect-ratio: 1 / 1.05; border: 8px solid #fff; border-radius: 10% 50% 50% 50% / 10% 50% 50% 50%; overflow: hidden; background: linear-gradient(135deg, #fde3d0, #fff3ea); box-shadow: 0 18px 50px rgba(244, 90, 6, .12); }
+.approach-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 991px) {
+  .approach-grid { grid-template-columns: 1fr; }
+  .approach-steps, .approach-visual { grid-column: 1; }
+  .approach-steps { grid-row: 2; }
+  .approach-visual { grid-row: 3; max-width: 420px; margin: 8px auto 0; }
+  .approach-steps li { grid-template-columns: 22px auto minmax(0, 1fr); }
+  .approach-steps::before { left: 10px; }
+  .approach-steps .dot { width: 16px; height: 16px; border-width: 3px; }
+}
+
+/* ---------- Banner: tablet + mobile (below 992px) ---------- */
+@media (max-width: 991px) {
+  html body .executive-hero { min-height: 0 !important; padding: 72px 0 0 !important; overflow: hidden !important; }
+  html body .executive-hero .container { max-width: 100% !important; padding: 0 20px !important; }
+  html body .executive-hero .row { display: block !important; min-height: 0 !important; margin: 0 !important; }
+  html body .executive-hero .row > * { padding-left: 0 !important; padding-right: 0 !important; width: 100% !important; max-width: 100% !important; }
+  html body .executive-hero .hero-copy { max-width: none !important; margin: 0 !important; padding: 22px 0 8px !important; }
+  html body .executive-hero .hero-description br { display: none !important; }
+
+  /* photo stage: full width, natural ratio, tucked under the wave like desktop */
+  html body .executive-hero .hero-visual {
+    position: relative !important; top: auto !important; right: auto !important; left: auto !important; bottom: auto !important;
+    width: 100vw !important; max-width: 100vw !important; min-height: 0 !important; height: auto !important; aspect-ratio: auto !important;
+    margin: 10px 0 0 calc(50% - 50vw) !important; padding: 0 0 5.6vw !important;
+  }
+  html body .executive-hero .hero-image-wrap {
+    position: relative !important; display: block !important; width: 94% !important; height: auto !important; margin: 0 0 0 auto !important;
+    aspect-ratio: 766 / 709 !important; overflow: visible !important; container-type: inline-size;
+  }
+  html body .executive-hero .hero-image-wrap img {
+    display: block !important; width: 100% !important; height: 100% !important; object-fit: contain !important; transform: none !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%), linear-gradient(to bottom, transparent 0, #000 4%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 8%), linear-gradient(to bottom, transparent 0, #000 4%);
+    mask-composite: intersect;
+  }
+
+  /* wave: same shape as desktop, scales with screen width */
+  html body .executive-hero::before { display: block !important; content: "" !important; position: absolute !important; z-index: 7 !important; left: 0; right: 0; bottom: -1px; height: 16.2vw !important; }
+  html body .executive-hero::after { display: none !important; }
+
+  /* chips: every size is a percentage of the photo width, so they match the design */
+  html body .executive-hero .hero-chip {
+    position: absolute !important; z-index: 4; display: flex !important; align-items: center; gap: 3.6%; padding: 0 0 0 3.4%;
+    border-radius: 2.2cqw !important; background: #fff; color: #23262b; font-weight: 500; white-space: nowrap; animation: none !important;
+    font-size: 2.1vw !important; font-size: 2.3cqw !important;
+    box-shadow: 0 .6cqw 2cqw rgba(60,35,10,.09), 0 0 0 1px rgba(236,228,222,.7);
+  }
+  html body .executive-hero .hero-chip svg { flex: 0 0 auto; width: 5.6cqw !important; height: 5.6cqw !important; min-width: 0 !important; min-height: 0 !important; }
+  html body .executive-hero .hero-chip span { line-height: 1; }
+  html body .executive-hero .chip-operations, html body .executive-hero .chip-ai { padding-left: 5.5%; }
+  .chip-strategy   { left: 12.66%; top: 6.07%;  width: 22.45%; height: 10.86%; }
+  .chip-marketing  { left: 5.35%;  top: 20.45%; width: 24.15%; height: 10.86%; }
+  .chip-operations { left: -1.57%; top: 35.40%; width: 26.24%; height: 11.14%; }
+  .chip-ai         { left: -2.35%; top: 50.63%; width: 32.51%; height: 11.28%; }
+  .chip-growth     { left: 4.18%;  top: 66.01%; width: 23.11%; height: 11.14%; }
+}
+@media (max-width: 767px) { html body .executive-hero { padding-top: 66px !important; } }
+
+/* v2.0.1 — Section 3 image exactly like the design */
+.approach-section { background: #fff; }
+.approach-section .container { max-width: none; padding-left: 0; padding-right: 0; }
+
+.approach-grid {
+  grid-template-columns: 37% 1fr;
+  column-gap: 0;
+  align-items: center;
+}
+.approach-head { padding-left: 7%; padding-right: 7%; }
+.approach-steps { padding-right: 5%; }
+
+.approach-visual {
+  aspect-ratio: auto;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  margin: 0;
+}
+.approach-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 991px) {
+  .approach-grid { grid-template-columns: 1fr; }
+  .approach-head { padding-left: 20px; padding-right: 20px; }
+  .approach-steps { padding: 0 20px; }
+  .approach-visual { max-width: 340px; margin: 10px 0 0; }
+}
+/* ==========================================================================
+   v1.5.0 — (1) BANNER: mobile / tablet now mirror the desktop banner
+            (same CTA + divider + "Watch Overview" row, same 3-item strip with
+            dividers, same photo, chips and wave)
+            (2) SECTION 3 "How We Help Transform Your Business": smaller fonts
+   Paste at the very end of main.css (after v1.3.0)
+   ========================================================================== */
+
+/* ---------- (1) BANNER — tablet + mobile ---------- */
+@media (max-width: 991px) {
+  .executive-hero .hero-copy { padding: 26px 0 0 !important; max-width: none; }
+
+  /* CTA + divider + Watch Overview on ONE row, like desktop */
+  .executive-hero .hero-actions { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 0 !important; margin-top: 22px; }
+  .executive-hero .btn-primary-orange { flex: 0 1 auto; width: auto !important; max-width: none !important; min-height: 50px; gap: 10px; padding: 0 16px !important; border-radius: 10px; font-size: clamp(12.5px, 3.5vw, 17px) !important; white-space: nowrap; }
+  .executive-hero .btn-primary-orange .bi-chevron-right { margin-left: 2px !important; }
+  .executive-hero .hero-overview { flex: 0 0 auto; min-height: 44px; margin-left: clamp(10px, 3vw, 22px); padding-left: clamp(10px, 3vw, 22px); border-left: 1px solid #d9d9dc; }
+  .executive-hero .overview-play { width: clamp(30px, 8vw, 40px); height: clamp(30px, 8vw, 40px); font-size: clamp(13px, 3.6vw, 17px); }
+  .executive-hero .hero-overview b { font-size: clamp(11.5px, 3.1vw, 15px); }
+  .executive-hero .hero-overview small { font-size: clamp(10.5px, 2.8vw, 13px); }
+
+  /* 3-item strip: icon + text side by side, thin dividers (as on desktop) */
+  .executive-hero .hero-proof { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start; gap: 0 !important; margin-top: 24px; }
+  .executive-hero .hero-proof span { flex: 1 1 0 !important; min-width: 0; flex-direction: row !important; align-items: center !important; gap: clamp(6px, 1.8vw, 10px) !important; padding: 0 clamp(6px, 2.4vw, 16px) !important; border-right: 1px solid #d9d9dc; font-size: clamp(10.5px, 2.9vw, 15px) !important; font-weight: 500 !important; line-height: 1.25; }
+  .executive-hero .hero-proof span:first-child { padding-left: 0 !important; }
+  .executive-hero .hero-proof span:last-child { border-right: 0; padding-right: 0 !important; }
+  .executive-hero .hero-proof .proof-ico { flex: 0 0 auto; width: clamp(24px, 6.6vw, 38px) !important; height: clamp(24px, 6.6vw, 38px) !important; }
+  .executive-hero .hero-proof b { font-weight: 500; }
+
+  /* photo: wave sits over its bottom edge exactly like desktop (no white strip) */
+  .executive-hero .hero-visual { margin-top: 10px !important; padding: 0 !important; }
+  .executive-hero .hero-image-wrap { width: 96% !important; }
+}
+/* very small phones: keep everything on one row by trimming the button a little */
+@media (max-width: 575px) {
+  .executive-hero .btn-primary-orange { padding: 0 13px !important; gap: 6px; font-size: clamp(12px, 3.3vw, 14px) !important; }
+  .executive-hero .btn-primary-orange .bi-calendar3 { display: none; }
+  .executive-hero .hero-overview { margin-left: 10px; padding-left: 10px; }
+}
+
+/* ---------- (2) SECTION 3 — "How We Help Transform Your Business" : SMALLER TEXT ---------- */
+.approach-head h2 { font: 700 clamp(26px, 3vw, 40px)/1.15 var(--heading-font); letter-spacing: -.02em; }
+.approach-head p { font-size: clamp(14px, 1.05vw, 16.5px); line-height: 1.6; }
+.approach-eyebrow { font-size: clamp(11px, .95vw, 14px); }
+.step-tile { width: clamp(46px, 4.6vw, 64px); height: clamp(46px, 4.6vw, 64px); border-radius: clamp(12px, 1.2vw, 16px); }
+.step-tile i { font-size: clamp(21px, 2.1vw, 29px); }
+.step-text { padding: clamp(8px, .9vw, 13px) 0; }
+.step-text h3 { margin: 0 0 3px; font: 600 clamp(14.5px, 1.2vw, 18.5px)/1.3 var(--heading-font); letter-spacing: -.005em; }
+.step-text p { font-size: clamp(12.5px, .92vw, 14.5px); line-height: 1.55; }
+.approach-steps .dot { width: 17px; height: 17px; border-width: 3px; }
+@media (max-width: 991px) {
+  .approach-head h2 { font-size: clamp(25px, 6.4vw, 34px); }
+  .step-text h3 { font-size: clamp(14px, 3.7vw, 17px); }
+  .step-text p { font-size: clamp(12.5px, 3.2vw, 14px); }
+}
+
+/* v1.5.0 fix-ups: small phones + photo meets the wave cleanly */
+@media (max-width: 991px) {
+  .executive-hero .hero-visual { margin-bottom: -4vw !important; }
+}
+@media (max-width: 400px) {
+  .executive-hero .btn-primary-orange { padding: 0 11px !important; font-size: 11.8px !important; }
+  .executive-hero .btn-primary-orange .bi-chevron-right { display: none; }
+  .executive-hero .overview-play { width: 28px; height: 28px; font-size: 12px; }
+  .executive-hero .hero-overview { gap: 7px; margin-left: 8px; padding-left: 8px; }
+  .executive-hero .hero-overview b { font-size: 11px; }
+}
