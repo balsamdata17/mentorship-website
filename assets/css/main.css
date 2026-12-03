@@ -3517,3 +3517,250 @@ body.balsam-page { overflow-x: clip; }
   .executive-hero .hero-copy > p.hero-description { font-size: 12.5px; line-height: 1.4; }
   .executive-hero .hero-actions { margin-top: 12px; }
 }
+
+/* ==========================================================================
+   BALSAM HERO RESPONSIVE CORRECTION — v2.1
+   Desktop rules above are intentionally left unchanged.
+   Mobile/tablet keep the same hero content, CTA row, proof strip, image,
+   floating labels and orange/dark wave without forcing the image to shrink
+   to the remaining viewport height.
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .executive-hero {
+    position: relative !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 82px 0 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  .executive-hero > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-right: 22px !important;
+    padding-left: 22px !important;
+  }
+
+  .executive-hero .min-vh-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  .executive-hero .min-vh-hero > .hero-copy,
+  .executive-hero .min-vh-hero > .hero-visual {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .executive-hero .hero-copy {
+    position: relative !important;
+    z-index: 3 !important;
+    order: 1 !important;
+    margin: 0 !important;
+    padding: 18px 0 0 !important;
+  }
+
+  .executive-hero .eyebrow {
+    gap: 9px !important;
+    margin: 0 0 13px !important;
+    font-size: clamp(10px, 2.6vw, 14px) !important;
+    letter-spacing: .15em !important;
+  }
+
+  .executive-hero .hero-copy h1 {
+    max-width: 700px !important;
+    margin: 0 0 13px !important;
+    font-size: clamp(31px, 6.3vw, 52px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.04em !important;
+  }
+
+  .executive-hero .hero-copy > p.hero-description {
+    max-width: 680px !important;
+    margin: 0 !important;
+    font-size: clamp(13px, 2.2vw, 16px) !important;
+    line-height: 1.55 !important;
+  }
+  .executive-hero .hero-description br { display: none !important; }
+
+  .executive-hero .hero-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 20px !important;
+  }
+
+  .executive-hero .btn-primary-orange {
+    display: inline-flex !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-height: 48px !important;
+    flex: 0 1 auto !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    padding: 0 16px !important;
+    border-radius: 9px !important;
+    font-size: clamp(12px, 2vw, 15px) !important;
+    white-space: nowrap !important;
+  }
+  .executive-hero .btn-primary-orange .bi-calendar3 { display: inline-block !important; }
+  .executive-hero .btn-primary-orange .bi-chevron-right { display: inline-block !important; margin-left: 2px !important; }
+
+  .executive-hero .hero-overview {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 0 0 13px !important;
+    border-left: 1px solid #d9d9dc !important;
+  }
+  .executive-hero .overview-play { width: 34px !important; height: 34px !important; font-size: 14px !important; }
+  .executive-hero .hero-overview b { font-size: clamp(11px, 1.8vw, 14px) !important; }
+  .executive-hero .hero-overview small { font-size: 11px !important; }
+
+  .executive-hero .hero-proof {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    margin: 22px 0 0 !important;
+  }
+  .executive-hero .hero-proof span {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    border-right: 1px solid #d9d9dc !important;
+    font-size: clamp(10px, 1.7vw, 13px) !important;
+    line-height: 1.25 !important;
+  }
+  .executive-hero .hero-proof span:first-child { padding-left: 0 !important; }
+  .executive-hero .hero-proof span:last-child { padding-right: 0 !important; border-right: 0 !important; }
+  .executive-hero .hero-proof .proof-ico { width: clamp(24px, 4vw, 34px) !important; height: clamp(24px, 4vw, 34px) !important; }
+  .executive-hero .hero-proof b { font-weight: 500 !important; }
+
+  .executive-hero .hero-visual {
+    position: relative !important;
+    z-index: 2 !important;
+    order: 2 !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: min(100%, 690px) !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    margin: 8px auto -1px !important;
+    padding: 0 !important;
+  }
+  .executive-hero .hero-image-wrap {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 766 / 709 !important;
+    overflow: visible !important;
+    container-type: inline-size !important;
+  }
+  .executive-hero .hero-image-wrap img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%), linear-gradient(to bottom, transparent 0, #000 4%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-image: linear-gradient(to right, transparent 0, #000 8%), linear-gradient(to bottom, transparent 0, #000 4%) !important;
+    mask-composite: intersect !important;
+  }
+
+  .executive-hero .hero-chip {
+    display: flex !important;
+    z-index: 4 !important;
+    gap: 3.6% !important;
+    padding: 0 0 0 3.4% !important;
+    border-radius: 2.2cqw !important;
+    font-size: 2.3cqw !important;
+    box-shadow: 0 .6cqw 2cqw rgba(60,35,10,.09), 0 0 0 1px rgba(236,228,222,.7) !important;
+    animation: none !important;
+    white-space: nowrap !important;
+  }
+  .executive-hero .hero-chip svg {
+    width: 5.6cqw !important;
+    height: 5.6cqw !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  .executive-hero .chip-operations,
+  .executive-hero .chip-ai { padding-left: 5.5% !important; }
+
+  /* Keep the familiar orange/dark wave at the base of the hero. */
+  .executive-hero::before,
+  .executive-hero::after {
+    position: absolute !important;
+    z-index: 7 !important;
+    right: 0 !important;
+    bottom: -1px !important;
+    left: 0 !important;
+    display: block !important;
+    height: clamp(52px, 14vw, 110px) !important;
+    content: "" !important;
+    pointer-events: none !important;
+  }
+  .executive-hero::before {
+    background: linear-gradient(90deg, #f45a06, #fb7a14 70%, #ff8a1c) !important;
+    clip-path: polygon(0 42%, 20% 54%, 40% 68%, 55% 72%, 70% 61%, 80% 43%, 90% 28%, 100% 20%, 100% 100%, 0 100%) !important;
+  }
+  .executive-hero::after {
+    z-index: 8 !important;
+    background: #25282f !important;
+    clip-path: polygon(0 59%, 20% 68%, 40% 80%, 55% 84%, 70% 73%, 80% 60%, 90% 48%, 100% 42%, 100% 100%, 0 100%) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .executive-hero { padding-top: 74px !important; }
+  .executive-hero > .container { padding-right: 17px !important; padding-left: 17px !important; }
+  .executive-hero .hero-copy { padding-top: 14px !important; }
+  .executive-hero .eyebrow { margin-bottom: 10px !important; font-size: 9.5px !important; letter-spacing: .12em !important; }
+  .executive-hero .hero-copy h1 { font-size: clamp(29px, 8vw, 38px) !important; line-height: 1.04 !important; }
+  .executive-hero .hero-copy > p.hero-description { font-size: 13px !important; line-height: 1.48 !important; }
+  .executive-hero .hero-actions { gap: 9px !important; margin-top: 16px !important; }
+  .executive-hero .btn-primary-orange { min-height: 44px !important; padding: 0 12px !important; gap: 6px !important; font-size: 11.5px !important; }
+  .executive-hero .btn-primary-orange .bi-calendar3 { display: none !important; }
+  .executive-hero .btn-primary-orange .bi-chevron-right { display: none !important; }
+  .executive-hero .hero-overview { gap: 7px !important; padding-left: 9px !important; }
+  .executive-hero .overview-play { width: 30px !important; height: 30px !important; font-size: 12px !important; }
+  .executive-hero .hero-overview b { font-size: 10.5px !important; }
+  .executive-hero .hero-overview small { font-size: 10px !important; }
+  .executive-hero .hero-proof { margin-top: 17px !important; }
+  .executive-hero .hero-proof span { gap: 5px !important; padding: 0 6px !important; font-size: 9.5px !important; }
+  .executive-hero .hero-proof .proof-ico { width: 22px !important; height: 22px !important; }
+  .executive-hero .hero-image-wrap { width: 100% !important; }
+}
+
+@media (max-width: 360px) {
+  .executive-hero .hero-proof span { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; font-size: 9px !important; }
+  .executive-hero .hero-actions { flex-wrap: nowrap !important; }
+  .executive-hero .btn-primary-orange { padding: 0 10px !important; font-size: 10.5px !important; }
+}
