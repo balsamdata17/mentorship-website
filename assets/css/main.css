@@ -3764,3 +3764,26 @@ body.balsam-page { overflow-x: clip; }
   .executive-hero .hero-actions { flex-wrap: nowrap !important; }
   .executive-hero .btn-primary-orange { padding: 0 10px !important; font-size: 10.5px !important; }
 }
+
+/* FINAL MOBILE IMAGE WIDTH FIX — v2.2
+   Full-bleed visual on tablet/mobile; desktop layout remains untouched. */
+@media (max-width: 991.98px) {
+  .executive-hero .hero-visual {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding: 0 !important;
+  }
+
+  .executive-hero .hero-image-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .executive-hero .hero-image-wrap img {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
