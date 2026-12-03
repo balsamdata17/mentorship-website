@@ -3768,7 +3768,8 @@ body.balsam-page { overflow-x: clip; }
 /* FINAL MOBILE IMAGE WIDTH FIX — v2.2
    Full-bleed visual on tablet/mobile; desktop layout remains untouched. */
 @media (max-width: 991.98px) {
-  .executive-hero .hero-visual {
+  html body .executive-hero .min-vh-hero > .hero-visual {
+    flex: 0 0 100vw !important;
     width: 100vw !important;
     max-width: 100vw !important;
     margin-left: calc(50% - 50vw) !important;
