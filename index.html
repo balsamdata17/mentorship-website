@@ -14,7 +14,7 @@
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-  <link href="assets/css/main.css?v=280" rel="stylesheet">
+  <link href="assets/css/main.css?v=281" rel="stylesheet">
   <style>
     /* Programmes circles: icon size + text colour to match the approved design */
     html body .pkg-circle svg { width: 15.5cqw; height: 15.5cqw; margin-bottom: .2cqw; }
@@ -429,49 +429,7 @@
   </dialog>
   <script src="assets/vendor/aos/aos.js"></script>
     <script src="assets/js/main.js"></script>
-<script>
-/* ===== Business Challenges: swipe + arrows on phones ===== */
-(function () {
-  var grid = document.querySelector('.challenge-grid');
-  if (!grid) return;
-  var cards = grid.querySelectorAll('article');
-  var wrap = document.createElement('div');
-  wrap.className = 'cc-wrap';
-  grid.parentNode.insertBefore(wrap, grid);
-  wrap.appendChild(grid);
 
-  var prev = document.createElement('button');
-  prev.type = 'button'; prev.className = 'cc-nav cc-prev'; prev.setAttribute('aria-label', 'Previous card');
-  prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
-  var next = document.createElement('button');
-  next.type = 'button'; next.className = 'cc-nav cc-next'; next.setAttribute('aria-label', 'Next card');
-  next.innerHTML = '<i class="bi bi-chevron-right"></i>';
-  var dots = document.createElement('div'); dots.className = 'cc-dots';
-  cards.forEach(function (c, i) {
-    var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Card ' + (i + 1));
-    d.addEventListener('click', function () { go(i); });
-    dots.appendChild(d);
-  });
-  wrap.appendChild(prev); wrap.appendChild(next); wrap.appendChild(dots);
-
-  function mobile() { return window.matchMedia('(max-width: 767.98px)').matches; }
-  function index() { return Math.round(grid.scrollLeft / (cards[0].offsetWidth + 8)); }
-  function go(i) {
-    i = Math.max(0, Math.min(cards.length - 1, i));
-    grid.scrollTo({ left: i * (cards[0].offsetWidth + 8), behavior: 'smooth' });
-  }
-  function update() {
-    var i = index();
-    prev.disabled = i <= 0; next.disabled = i >= cards.length - 1;
-    dots.querySelectorAll('button').forEach(function (d, k) { d.classList.toggle('on', k === i); });
-  }
-  prev.addEventListener('click', function () { go(index() - 1); });
-  next.addEventListener('click', function () { go(index() + 1); });
-  grid.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
-  window.addEventListener('resize', function () { if (!mobile()) grid.scrollLeft = 0; update(); });
-  update();
-})();
-</script>
 <script>
 /* ===== 1) MOBILE MENU ===== */
 (function () {
@@ -541,7 +499,49 @@
 })();
 </script>
 
+<script>
+/* ===== Business Challenges: swipe + arrows on phones ===== */
+(function () {
+  var grid = document.querySelector('.challenge-grid');
+  if (!grid) return;
+  var cards = grid.querySelectorAll('article');
+  var wrap = document.createElement('div');
+  wrap.className = 'cc-wrap';
+  grid.parentNode.insertBefore(wrap, grid);
+  wrap.appendChild(grid);
 
+  var prev = document.createElement('button');
+  prev.type = 'button'; prev.className = 'cc-nav cc-prev'; prev.setAttribute('aria-label', 'Previous card');
+  prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+  var next = document.createElement('button');
+  next.type = 'button'; next.className = 'cc-nav cc-next'; next.setAttribute('aria-label', 'Next card');
+  next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+  var dots = document.createElement('div'); dots.className = 'cc-dots';
+  cards.forEach(function (c, i) {
+    var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Card ' + (i + 1));
+    d.addEventListener('click', function () { go(i); });
+    dots.appendChild(d);
+  });
+  wrap.appendChild(prev); wrap.appendChild(next); wrap.appendChild(dots);
+
+  function mobile() { return window.matchMedia('(max-width: 767.98px)').matches; }
+  function index() { return Math.round(grid.scrollLeft / (cards[0].offsetWidth + 8)); }
+  function go(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    grid.scrollTo({ left: i * (cards[0].offsetWidth + 8), behavior: 'smooth' });
+  }
+  function update() {
+    var i = index();
+    prev.disabled = i <= 0; next.disabled = i >= cards.length - 1;
+    dots.querySelectorAll('button').forEach(function (d, k) { d.classList.toggle('on', k === i); });
+  }
+  prev.addEventListener('click', function () { go(index() - 1); });
+  next.addEventListener('click', function () { go(index() + 1); });
+  grid.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', function () { if (!mobile()) grid.scrollLeft = 0; update(); });
+  update();
+})();
+</script>
 
 </body>
 
