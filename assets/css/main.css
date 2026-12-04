@@ -4309,46 +4309,6 @@ html body .pkg-badge { top: -14px; border-radius: 12px; }
 .pkg-card:nth-child(3) .pkg-art { width: 124px; }
 @media (max-width: 575.98px) { .pkg-card h3 { font-size: 25px; } .pkg-card:nth-child(3) .pkg-art { width: 96px; } }
 
-/* ==========================================================================
-   v3.1 — "Business Challenges" cards: swipe + left/right arrows on phones
-   (desktop and the banner are NOT touched)
-   ========================================================================== */
-.cc-wrap { position: relative; }
-.cc-nav, .cc-dots { display: none; }
-
-@media (max-width: 767.98px) {
-  .cc-wrap { padding: 0 4px; }
-  .challenge-section { padding-bottom: 120px !important; }
-  .challenge-section .challenge-grid {
-    display: flex !important; flex-wrap: nowrap !important; gap: 0 !important;
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain;
-    margin: 0 -4px; padding: 4px 0 8px;
-  }
-  .challenge-section .challenge-grid::-webkit-scrollbar { display: none; }
-  .challenge-section .challenge-grid > article {
-    flex: 0 0 100% !important; width: 100%; box-sizing: border-box; scroll-snap-align: center;
-    min-height: 150px; margin: 0 4px; max-width: calc(100% - 8px); flex-basis: calc(100% - 8px) !important;
-    padding: 16px 40px 16px 14px !important;
-  }
-  .challenge-section .challenge-grid h3 { font-size: 15.5px !important; white-space: normal !important; }
-  .challenge-section .challenge-grid p { font-size: 13.5px !important; max-width: none !important; }
-
-  .cc-nav {
-    position: absolute; top: calc(50% - 26px); z-index: 5; width: 36px; height: 36px; display: grid; place-items: center;
-    border: 0; border-radius: 50%; background: linear-gradient(90deg, #f45a06, #fb7210); color: #fff; font-size: 20px; line-height: 0;
-    box-shadow: 0 6px 16px rgba(244,90,6,.35); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s;
-  }
-  .cc-nav.cc-prev { left: -6px; }
-  .cc-nav.cc-next { right: -6px; }
-  .cc-nav[disabled] { opacity: .3; pointer-events: none; }
-  .cc-dots { display: flex; justify-content: center; gap: 8px; margin: 12px 0 0; }
-  .cc-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: #e6d8cc; transition: width .25s, background .25s; }
-  .cc-dots button.on { width: 24px; background: #f45a06; }
-}
-
-
-
 /* v4.3 heading above the package cards (from design) + natural mobile order */
 .pkg-head { max-width: 1000px; margin: 0 auto 38px; text-align: center; }
 .pkg-head .pkg-eyebrow { justify-content: center; margin-bottom: 14px; color: #17191d; }
@@ -4422,3 +4382,109 @@ html body .wb-body { padding: calc(13.5cqw + 18px) 24px 38px; }
 html body #method h2, html body #why h2, html body #about h2, html body #contact h2 { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
 html body #method h2 em, html body #why h2 em, html body #about h2 em, html body #contact h2 em { font-style: normal; font-weight: 700; }
 html body #method .section-title p, html body #method h2 + p { font-weight: 400; }
+
+/* ==========================================================================
+   v6.0 — MOBILE ONLY: swipe + left/right arrows for the package cards and the
+   "Who Can Benefit" cards.  (Business Challenges is a normal stacked list again.)
+   Desktop and tablet are not touched.
+   ========================================================================== */
+.ms-wrap { position: relative; }
+.ms-nav, .ms-dots { display: none; }
+
+@media (max-width: 767.98px) {
+  .ms-wrap { margin-right: auto; margin-left: auto; }
+  .ms-wrap.ms-who { max-width: 420px; }
+  .ms-wrap.ms-pkg { max-width: 520px; }
+
+  html body .ms-track {
+    display: flex !important; flex-wrap: nowrap !important; gap: 14px !important;
+    max-width: none !important; margin: 0 !important; padding: 16px 2px 26px !important;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    opacity: 1 !important; transform: none !important;
+  }
+  html body .ms-track::-webkit-scrollbar { display: none; }
+  html body .ms-track > * {
+    flex: 0 0 100% !important; width: 100%; min-width: 0; box-sizing: border-box;
+    scroll-snap-align: center; scroll-snap-stop: always;
+    opacity: 1 !important; transform: none !important;
+  }
+
+  .ms-nav {
+    position: absolute; z-index: 6; top: 120px; display: grid; place-items: center; width: 36px; height: 36px;
+    border: 0; border-radius: 50%; background: linear-gradient(90deg, #f45a06, #fb7210); color: #fff; font-size: 20px; line-height: 0;
+    box-shadow: 0 6px 16px rgba(244,90,6,.35); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s ease, transform .2s ease;
+  }
+  .ms-nav:active { transform: scale(.92); }
+  .ms-nav.ms-prev { left: -8px; }
+  .ms-nav.ms-next { right: -8px; }
+  .ms-nav[disabled] { opacity: .3; pointer-events: none; }
+  .ms-who .ms-nav { top: 104px; }   /* centred on the photo */
+  .ms-pkg .ms-nav { top: 150px; width: 32px; height: 32px; font-size: 18px; }   /* beside the package title */
+  .ms-pkg .ms-nav.ms-prev { left: -16px; }
+  .ms-pkg .ms-nav.ms-next { right: -16px; }
+
+  .ms-dots { display: flex; justify-content: center; gap: 8px; margin: 0; }
+  .ms-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: #e6d8cc; transition: width .25s, background .25s; }
+  .ms-dots button.on { width: 24px; background: #f45a06; }
+}
+
+/* ==========================================================================
+   v6.1 — "Who Can Benefit" cards: hover effect (photo zoom, lift, orange line)
+   ========================================================================== */
+html body .wb-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+html body .wb-card::after { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; height: 5px; background: linear-gradient(90deg, #f45a06, #ff8a1c); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+html body .wb-photo img { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+html body .wb-icon { transition: transform .35s ease, box-shadow .35s ease; }
+html body .wb-body h3 { transition: color .3s ease; }
+@media (hover: hover) {
+  html body .wb-card:hover { transform: translateY(-10px); border-color: rgba(244,90,6,.45); box-shadow: 0 28px 52px rgba(244,90,6,.20); }
+  html body .wb-card:hover::after { transform: scaleX(1); }
+  html body .wb-card:hover .wb-photo img { transform: scale(1.1); }
+  html body .wb-card:hover .wb-icon { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 30px rgba(244,90,6,.30); }
+  html body .wb-card:hover .wb-body h3 { color: #f45a06; }
+}
+
+/* ==========================================================================
+   v6.2 — FOOTER (structure follows balsamcreativetec.com: contact, open hours,
+   links, get in touch, social icons, copyright bar)
+   ========================================================================== */
+html body .footer.footer-pro { position: relative; padding: 0; background: #17191d; color: #c9ccd1; font-size: 15px; }
+html body .footer-pro::before { position: absolute; top: 0; right: 0; left: 0; height: 5px; background: linear-gradient(90deg, #f45a06, #ff8a1c 60%, #f45a06); content: ""; }
+.footer-pro .fp-grid { display: grid; grid-template-columns: 1.35fr .8fr .9fr 1.1fr; gap: 44px; padding: 64px 0 46px; }
+.footer-pro .fp-logo { display: inline-block; margin-bottom: 18px; padding: 10px 16px; border-radius: 14px; background: #fff; }
+.footer-pro .fp-logo img { display: block; width: 150px; height: auto; mix-blend-mode: normal; }
+.footer-pro .fp-about { max-width: 340px; margin: 0 0 22px; color: #aeb2b8; line-height: 1.7; }
+.footer-pro h4 { position: relative; margin: 0 0 24px; padding-bottom: 14px; color: #fff; font: 700 18px/1.2 "Poppins", sans-serif; letter-spacing: .01em; }
+.footer-pro h4::after { position: absolute; bottom: 0; left: 0; width: 38px; height: 3px; border-radius: 3px; background: #f45a06; content: ""; }
+.footer-pro ul { margin: 0; padding: 0; list-style: none; }
+.footer-pro .fp-contact li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; line-height: 1.55; }
+.footer-pro .fp-contact i { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: rgba(244,90,6,.14); color: #ff8a3d; font-size: 15px; }
+.footer-pro .fp-contact a, .footer-pro .fp-contact span { padding-top: 5px; color: #c9ccd1; }
+.footer-pro a { transition: color .25s ease, background .25s ease, transform .25s ease; }
+.footer-pro .fp-contact a:hover, .footer-pro .fp-links a:hover { color: #ff8a3d; }
+.footer-pro .fp-hours li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px dashed rgba(255,255,255,.14); }
+.footer-pro .fp-hours li:first-child { padding-top: 0; }
+.footer-pro .fp-hours span { color: #aeb2b8; }
+.footer-pro .fp-hours b { color: #fff; font-weight: 600; }
+.footer-pro .fp-hours b.closed { color: #ff7a45; }
+.footer-pro .fp-links li { margin-bottom: 12px; }
+.footer-pro .fp-links a { position: relative; display: inline-block; padding-left: 18px; color: #c9ccd1; }
+.footer-pro .fp-links a::before { position: absolute; top: 50%; left: 0; width: 7px; height: 7px; border-top: 2px solid #f45a06; border-right: 2px solid #f45a06; content: ""; transform: translateY(-50%) rotate(45deg) scale(.8); }
+.footer-pro .fp-links a:hover { transform: translateX(4px); }
+.footer-pro .fp-talk p { margin: 0 0 18px; color: #aeb2b8; line-height: 1.7; }
+.footer-pro .fp-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: linear-gradient(90deg, #f45a06, #fb7210); color: #fff; font-weight: 600; box-shadow: 0 10px 24px rgba(244,90,6,.28); }
+.footer-pro .fp-btn:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(244,90,6,.4); }
+.footer-pro .fp-social { display: flex; gap: 10px; margin-top: 26px; }
+.footer-pro .fp-social a { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; color: #fff; font-size: 17px; }
+.footer-pro .fp-social a:hover { border-color: #f45a06; background: #f45a06; color: #fff; transform: translateY(-3px); }
+.footer-pro .fp-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); color: #8f949b; font-size: 14px; }
+.footer-pro .fp-bottom { padding-right: 84px; }
+.footer-pro .fp-bottom p { margin: 0; }
+.footer-pro .fp-bottom a { color: #ff8a3d; }
+@media (max-width: 1199.98px) { .footer-pro .fp-grid { grid-template-columns: 1fr 1fr; gap: 40px 36px; } }
+@media (max-width: 575.98px) {
+  .footer-pro .fp-grid { grid-template-columns: 1fr; gap: 34px; padding: 48px 0 34px; }
+  .footer-pro .fp-about { max-width: none; }
+  .footer-pro .fp-bottom { flex-direction: column; align-items: flex-start; padding-right: 84px; text-align: left; }
+}

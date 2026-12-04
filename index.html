@@ -14,7 +14,7 @@
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-  <link href="assets/css/main.css?v=287" rel="stylesheet">
+  <link href="assets/css/main.css?v=288" rel="stylesheet">
   <style>
     /* Programmes circles: icon size + text colour to match the approved design */
     html body .pkg-circle svg { width: 15.5cqw; height: 15.5cqw; margin-bottom: .2cqw; }
@@ -335,17 +335,49 @@
     </section>
   </main>
 
-  <footer id="footer" class="footer">
+  <footer id="footer" class="footer footer-pro">
     <div class="container">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <a href="#top" class="brand"><img src="assets/img/balsam-logo.png" alt="Balsam Creative Technology"></a>
-          <p><strong>Balsam Business Growth Mentorship</strong><br>Helping businesses move forward with practical guidance, digital innovation and structured growth strategies.</p>
+      <div class="fp-grid">
+        <div class="fp-col fp-brand">
+          <a href="#top" class="fp-logo" aria-label="Balsam Creative Technology — home"><img src="assets/img/balsam-logo.png" alt="Balsam Creative Technology"></a>
+          <p class="fp-about">Helping businesses move forward with practical guidance, digital innovation and structured growth strategies.</p>
+          <ul class="fp-contact">
+            <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>491, Bharathi Street, Near Old Bus Stand, Puducherry - 605001</span></li>
+            <li><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+919790128152">97901 28152</a></li>
+            <li><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:info@balsamcreativetec.com">info@balsamcreativetec.com</a></li>
+          </ul>
         </div>
-        <div><h4>Explore</h4><a href="#challenges">Challenges</a><a href="#method">Our method</a><a href="#programmes">Programmes</a></div>
-        <div><h4>Connect</h4><a href="#about">About Balsam</a><a href="https://wa.me/919790128152" target="_blank" rel="noopener">WhatsApp</a><a href="https://balsamcreativetec.com/" target="_blank" rel="noopener">Website</a></div>
+        <div class="fp-col">
+          <h4>Open Hours</h4>
+          <ul class="fp-hours">
+            <li><span>Mon &ndash; Sat</span><b>9 am &ndash; 8 pm</b></li>
+            <li><span>Sunday</span><b class="closed">Closed</b></li>
+          </ul>
+        </div>
+        <div class="fp-col">
+          <h4>Links</h4>
+          <ul class="fp-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#programmes">Mentorship Programmes</a></li>
+            <li><a href="#method">How It Works</a></li>
+            <li><a href="#why">Why Balsam</a></li>
+            <li><a href="https://balsamcreativetec.com/" target="_blank" rel="noopener">Balsam Creative Technology</a></li>
+          </ul>
+        </div>
+        <div class="fp-col fp-talk">
+          <h4>Get in Touch</h4>
+          <p>Tell us about your business and book a free discovery call with our mentors.</p>
+          <a class="fp-btn" href="https://wa.me/919790128152?text=Hello%20Balsam%20Creative%20Technology%2C%20I%20would%20like%20to%20book%20a%20free%20discovery%20call." target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+          <div class="fp-social" aria-label="Balsam on social media">
+            <a href="https://www.facebook.com/balsaminfo?mibextid=ZbWKwL" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://x.com/BalsamCreative?t=FGHqY8-a3UBsxj2x1uDJ6A&amp;s=09" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.linkedin.com/in/balsamcreative-technology" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.instagram.com/balsamcreativetec/profilecard/?igsh=dHk4NWNoemd3b3pu" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
       </div>
-      <div class="footer-bottom"><p>© 2026 Balsam Creative Technology. All Rights Reserved.</p><p>Business Growth Mentorship &bull; Puducherry, India</p></div>
+      <div class="fp-bottom"><p>&copy; 2026 Balsam Creative Technology. All Rights Reserved.</p><p>Business Growth Mentorship &bull; Puducherry, India</p></div>
     </div>
   </footer>
        
@@ -460,46 +492,53 @@
 </script>
 
 <script>
-/* ===== Business Challenges: swipe + arrows on phones ===== */
+/* ===== Phones only: swipe + left/right arrows for the package cards and Who Can Benefit cards ===== */
 (function () {
-  var grid = document.querySelector('.challenge-grid');
-  if (!grid) return;
-  var cards = grid.querySelectorAll('article');
-  var wrap = document.createElement('div');
-  wrap.className = 'cc-wrap';
-  grid.parentNode.insertBefore(wrap, grid);
-  wrap.appendChild(grid);
-
-  var prev = document.createElement('button');
-  prev.type = 'button'; prev.className = 'cc-nav cc-prev'; prev.setAttribute('aria-label', 'Previous card');
-  prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
-  var next = document.createElement('button');
-  next.type = 'button'; next.className = 'cc-nav cc-next'; next.setAttribute('aria-label', 'Next card');
-  next.innerHTML = '<i class="bi bi-chevron-right"></i>';
-  var dots = document.createElement('div'); dots.className = 'cc-dots';
-  cards.forEach(function (c, i) {
-    var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Card ' + (i + 1));
-    d.addEventListener('click', function () { go(i); });
-    dots.appendChild(d);
-  });
-  wrap.appendChild(prev); wrap.appendChild(next); wrap.appendChild(dots);
-
   function mobile() { return window.matchMedia('(max-width: 767.98px)').matches; }
-  function index() { return Math.round(grid.scrollLeft / (cards[0].offsetWidth + 8)); }
-  function go(i) {
-    i = Math.max(0, Math.min(cards.length - 1, i));
-    grid.scrollTo({ left: i * (cards[0].offsetWidth + 8), behavior: 'smooth' });
+  function build(trackSel, cardSel, cls, label) {
+    var track = document.querySelector(trackSel);
+    if (!track) return;
+    var cards = track.querySelectorAll(cardSel);
+    if (cards.length < 2) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'ms-wrap ' + cls;
+    track.parentNode.insertBefore(wrap, track);
+    wrap.appendChild(track);
+    track.classList.add('ms-track');
+
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'ms-nav ms-prev'; prev.setAttribute('aria-label', 'Previous ' + label);
+    prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'ms-nav ms-next'; next.setAttribute('aria-label', 'Next ' + label);
+    next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+    var dots = document.createElement('div'); dots.className = 'ms-dots';
+    cards.forEach(function (c, i) {
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', label + ' ' + (i + 1));
+      d.addEventListener('click', function () { go(i); });
+      dots.appendChild(d);
+    });
+    wrap.appendChild(prev); wrap.appendChild(next); wrap.appendChild(dots);
+
+    function step() { return cards[1].offsetLeft - cards[0].offsetLeft || track.clientWidth; }
+    function index() { return Math.round(track.scrollLeft / step()); }
+    function go(i) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      track.scrollTo({ left: i * step(), behavior: 'smooth' });
+    }
+    function update() {
+      var i = index();
+      prev.disabled = i <= 0; next.disabled = i >= cards.length - 1;
+      dots.querySelectorAll('button').forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    }
+    prev.addEventListener('click', function () { go(index() - 1); });
+    next.addEventListener('click', function () { go(index() + 1); });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', function () { if (!mobile()) track.scrollLeft = 0; update(); });
+    update();
   }
-  function update() {
-    var i = index();
-    prev.disabled = i <= 0; next.disabled = i >= cards.length - 1;
-    dots.querySelectorAll('button').forEach(function (d, k) { d.classList.toggle('on', k === i); });
-  }
-  prev.addEventListener('click', function () { go(index() - 1); });
-  next.addEventListener('click', function () { go(index() + 1); });
-  grid.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
-  window.addEventListener('resize', function () { if (!mobile()) grid.scrollLeft = 0; update(); });
-  update();
+  build('.pkg-grid', '.pkg-card', 'ms-pkg', 'package');
+  build('.wb-grid', '.wb-card', 'ms-who', 'card');
 })();
 </script>
 
