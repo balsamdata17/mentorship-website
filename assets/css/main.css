@@ -4309,5 +4309,42 @@ html body .pkg-badge { top: -14px; border-radius: 12px; }
 .pkg-card:nth-child(3) .pkg-art { width: 124px; }
 @media (max-width: 575.98px) { .pkg-card h3 { font-size: 25px; } .pkg-card:nth-child(3) .pkg-art { width: 96px; } }
 
+/* ==========================================================================
+   v3.1 — "Business Challenges" cards: swipe + left/right arrows on phones
+   (desktop and the banner are NOT touched)
+   ========================================================================== */
+.cc-wrap { position: relative; }
+.cc-nav, .cc-dots { display: none; }
+
+@media (max-width: 767.98px) {
+  .cc-wrap { padding: 0 4px; }
+  .challenge-section { padding-bottom: 120px !important; }
+  .challenge-section .challenge-grid {
+    display: flex !important; flex-wrap: nowrap !important; gap: 0 !important;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin: 0 -4px; padding: 4px 0 8px;
+  }
+  .challenge-section .challenge-grid::-webkit-scrollbar { display: none; }
+  .challenge-section .challenge-grid > article {
+    flex: 0 0 100% !important; width: 100%; box-sizing: border-box; scroll-snap-align: center;
+    min-height: 150px; margin: 0 4px; max-width: calc(100% - 8px); flex-basis: calc(100% - 8px) !important;
+    padding: 16px 40px 16px 14px !important;
+  }
+  .challenge-section .challenge-grid h3 { font-size: 15.5px !important; white-space: normal !important; }
+  .challenge-section .challenge-grid p { font-size: 13.5px !important; max-width: none !important; }
+
+  .cc-nav {
+    position: absolute; top: calc(50% - 26px); z-index: 5; width: 36px; height: 36px; display: grid; place-items: center;
+    border: 0; border-radius: 50%; background: linear-gradient(90deg, #f45a06, #fb7210); color: #fff; font-size: 20px; line-height: 0;
+    box-shadow: 0 6px 16px rgba(244,90,6,.35); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s;
+  }
+  .cc-nav.cc-prev { left: -6px; }
+  .cc-nav.cc-next { right: -6px; }
+  .cc-nav[disabled] { opacity: .3; pointer-events: none; }
+  .cc-dots { display: flex; justify-content: center; gap: 8px; margin: 12px 0 0; }
+  .cc-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: #e6d8cc; transition: width .25s, background .25s; }
+  .cc-dots button.on { width: 24px; background: #f45a06; }
+}
 
 
