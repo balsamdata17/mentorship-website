@@ -4256,7 +4256,7 @@ html body .who-section .container { position: relative; z-index: 1; max-width: 1
   .pkg-orbit { max-width: 440px; margin: 0 auto; }
   .pkg-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; gap: 26px; }
   .pkg-cards-wrap { margin-top: -20px; }
-  .pkg-featured { order: -1; }
+  /* keep natural order 01 > 02 > 03 on tablet/phone */
   html body #programmes.programmes-section { padding-bottom: 64px; }
 }
 /* ---------- Phone ---------- */
@@ -4348,3 +4348,77 @@ html body .pkg-badge { top: -14px; border-radius: 12px; }
 }
 
 
+
+/* v4.3 heading above the package cards (from design) + natural mobile order */
+.pkg-head { max-width: 1000px; margin: 0 auto 38px; text-align: center; }
+.pkg-head .pkg-eyebrow { justify-content: center; margin-bottom: 14px; color: #17191d; }
+.pkg-head h2 { margin: 0 0 14px; color: #17191d; font: 700 clamp(26px,3.3vw,46px)/1.2 "Poppins",sans-serif; letter-spacing: -.01em; }
+.pkg-head h2 em { position: relative; display: inline-block; color: #f45a06; font-style: normal; }
+.pkg-head h2 em::after { position: absolute; right: 2%; bottom: -10px; left: 30%; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 8C50 2 120 1 198 4' fill='none' stroke='%23f45a06' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; content: ""; }
+.pkg-head p { margin: 0; color: #4a4f57; font: 400 clamp(14px,1.3vw,18px)/1.6 "Poppins",sans-serif; }
+html body .pkg-featured { order: 0 !important; }
+@media (max-width: 575.98px) { .pkg-head { margin-bottom: 28px; } .pkg-head .pkg-eyebrow { gap: 10px; font-size: 11px; letter-spacing: .12em; } .pkg-head h2 em { display: block; } .pkg-head h2 em::after { left: 20%; right: 20%; } }
+@media (min-width: 992px) { .pkg-head { max-width: 1320px; } .pkg-head h2 { white-space: nowrap; font-size: clamp(34px,3vw,46px); } }
+
+/* v4.4 click-to-highlight package cards: .is-active = orange card */
+html body .pkg-card { cursor: pointer; transition: border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease; }
+html body .pkg-card.pkg-featured:not(.is-active) { border: 1px solid #f0e9e3; background: #fff; box-shadow: 0 14px 40px rgba(23,25,29,.08); }
+html body .pkg-card.is-active { border: 2px solid #f45a06; background: linear-gradient(180deg,#fff3ea 0%,#fff 32%); box-shadow: 0 18px 46px rgba(244,90,6,.16); }
+html body .pkg-card:focus-visible { outline: 3px solid rgba(244,90,6,.35); outline-offset: 3px; }
+html body .pkg-card.is-active .pkg-btn { border-color: transparent; background: linear-gradient(90deg,#f45a06,#ff7a1a); color: #fff; box-shadow: 0 12px 26px rgba(244,90,6,.3); }
+html body .pkg-card.is-active .pkg-btn:hover { color: #fff; }
+
+/* ================================================================
+   v5.0 — font sizes aligned with the approved design images
+   (desktop / laptop only; phone sizes untouched)
+   ================================================================ */
+@media (min-width: 992px) {
+  /* Hero */
+  html body .executive-hero h1 { font-size: clamp(44px, 4.3vw, 74px) !important; line-height: 1.07 !important; }
+  html body .executive-hero .hero-copy > p.hero-description { font-size: clamp(15px, 1.28vw, 21px) !important; line-height: 1.5 !important; }
+  html body .executive-hero .eyebrow { font-size: clamp(13px, 1.1vw, 18px) !important; }
+  html body .executive-hero .hero-actions .btn-primary-orange { font-size: clamp(15px, 1.2vw, 20px) !important; }
+  html body .executive-hero .hero-overview b { font-size: clamp(14px, 1.1vw, 18px) !important; }
+  html body .executive-hero .hero-proof b { font-size: clamp(13px, 1vw, 17px) !important; }
+  /* Business challenges */
+  html body .challenge-kicker { font-size: clamp(13px, 1.12vw, 18px); }
+  html body .challenge-heading h2 { font-size: clamp(30px, 3.1vw, 50px); }
+  html body .challenge-grid h3 { font-size: clamp(17px, 1.38vw, 22px); }
+  html body .challenge-grid p { font-size: clamp(14px, 1.1vw, 17.5px); }
+  html body .challenge-note strong { font-size: clamp(15px, 1.1vw, 18px); }
+  html body .challenge-note { font-size: clamp(14px, 1.05vw, 17px); }
+  /* How we help transform (approach) */
+  html body .approach-head h2 { font-size: clamp(32px, 3.7vw, 58px); }
+  html body .approach-head p { font-size: clamp(15px, 1.4vw, 22px); }
+  html body .approach-eyebrow { font-size: clamp(12px, 1.1vw, 18px); }
+  html body .step-text h3 { font-size: clamp(16px, 1.55vw, 25px); }
+  html body .step-text p { font-size: clamp(13px, 1.15vw, 18px); }
+  /* Programmes + Who */
+  html body .pkg-head h2, html body .wb-head h2 { font-size: clamp(32px, 3.1vw, 50px); }
+  html body .pkg-head .pkg-eyebrow, html body .wb-pill { font-size: clamp(13px, 1.1vw, 18px); }
+  html body .pkg-head p, html body .wb-head p { font-size: clamp(15px, 1.2vw, 19px); }
+  html body .wb-body h3 { font-size: clamp(18px, 1.4vw, 22px); }
+  html body .wb-body p { font-size: clamp(14px, 1.02vw, 16px); }
+}
+@media (min-width: 1500px) {
+  html body .pkg-cards-wrap { max-width: 1460px; }
+  html body .who-section .container { max-width: 1500px; }
+}
+
+/* v4.5 sharper Who-can-benefit photos */
+.wb-photo { aspect-ratio: 328/140; }
+.wb-photo img { image-rendering: auto; }
+.wb-icon { top: calc(100cqw * 140 / 328 - 54px); }
+@media (max-width: 575.98px) { .wb-icon { width: 108px; height: 108px; top: calc(100cqw * 140 / 328 - 54px); } .wb-icon svg { width: 50px; height: 50px; } .wb-body { padding-top: 66px; } }
+
+/* v4.6 Who photos: full height, circle sized/positioned like the design */
+.wb-photo { aspect-ratio: 340/192; }
+html body .wb-icon { top: 38.5cqw; left: 4.5cqw; width: 31cqw; height: 31cqw; border-width: 4px; }
+html body .wb-icon svg { width: 15cqw; height: 15cqw; }
+html body .wb-body { padding: calc(13.5cqw + 18px) 24px 38px; }
+@media (max-width: 575.98px) { html body .wb-icon { width: 31cqw; height: 31cqw; top: 38.5cqw; } html body .wb-icon svg { width: 15cqw; height: 15cqw; } html body .wb-body { padding: calc(13.5cqw + 16px) 22px 36px; } }
+
+/* v4.7 consistent bold Poppins headings in the lower sections */
+html body #method h2, html body #why h2, html body #about h2, html body #contact h2 { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+html body #method h2 em, html body #why h2 em, html body #about h2 em, html body #contact h2 em { font-style: normal; font-weight: 700; }
+html body #method .section-title p, html body #method h2 + p { font-weight: 400; }
