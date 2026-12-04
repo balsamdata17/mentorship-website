@@ -3858,6 +3858,7 @@ body.balsam-page { max-width: 100vw; overflow-x: hidden; }
   html body .executive-hero .hero-chip { margin-left: 0 !important; }
   html body .executive-hero .chip-operations { left: 0 !important; }
   html body .executive-hero .chip-ai { left: 0 !important; }
+<<<<<<< HEAD
 }
 
 /* ==========================================================================
@@ -4307,3 +4308,6 @@ html body .pkg-badge { top: -14px; border-radius: 12px; }
 .pkg-card h3 { font-size: clamp(24px,2.05vw,31px); }
 .pkg-card:nth-child(3) .pkg-art { width: 124px; }
 @media (max-width: 575.98px) { .pkg-card h3 { font-size: 25px; } .pkg-card:nth-child(3) .pkg-art { width: 96px; } }
+=======
+}
+>>>>>>> 8d5c7a04885c125b76d32eb9c4c5f2e6743aec9f
