@@ -4488,3 +4488,154 @@ html body .footer-pro::before { position: absolute; top: 0; right: 0; left: 0; h
   .footer-pro .fp-about { max-width: none; }
   .footer-pro .fp-bottom { flex-direction: column; align-items: flex-start; padding-right: 84px; text-align: left; }
 }
+
+/* ==========================================================================
+   v7.0 — "How Our Mentorship Works": staircase of four cards climbing an
+   orange growth line (designed from the supplied reference image).
+   Desktop >=1100px = the full scene; below that = a clean stacked staircase.
+   ========================================================================== */
+html body .hw-section { position: relative; padding: 0; overflow: hidden; color: #fff;
+  background: radial-gradient(ellipse 60% 70% at 18% 0%, #34353a 0%, rgba(52,53,58,0) 70%),
+              radial-gradient(ellipse 40% 60% at 92% 35%, #3b3c42 0%, rgba(59,60,66,0) 70%), #17181b; }
+html body .hw-section::after { position: absolute; right: 0; bottom: 0; left: 0; height: 22%; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(48,48,52,.75)); content: ""; pointer-events: none; }
+html body .hw-stage { position: relative; z-index: 1; width: min(100%, 1600px); margin: 0 auto; aspect-ratio: 1600 / 740; container-type: inline-size; }
+.hw-head { position: absolute; z-index: 5; top: 1.1cqw; left: 4.7cqw; }
+.hw-eyebrow { display: flex; align-items: center; gap: 1.2cqw; font-size: 1.2cqw; font-weight: 600; letter-spacing: .16em; color: #e9e9e9; }
+.hw-eyebrow span { width: 2.9cqw; height: .3cqw; border-radius: 3px; background: #ff7a14; }
+html body #method.hw-section h2 { margin: 1.1cqw 0 1.2cqw; font: 700 4.25cqw/1.08 "Poppins", sans-serif; letter-spacing: -.01em; color: #fff; }
+html body #method.hw-section h2 em { font-style: normal; font-weight: 700; color: #ff8a14; }
+html body #method.hw-section .hw-head p { margin: 0; font-size: 1.62cqw; font-weight: 300; line-height: 1.35; color: #bdbdbd; }
+
+.hw-art i { position: absolute; display: block; }
+.hw-glow { z-index: 0; left: 0; top: 36.9cqw; width: 15cqw; height: 9.4cqw; background: linear-gradient(135deg, #ffa13a, #d4560c); clip-path: polygon(0 0, 100% 100%, 0 100%); opacity: .95; }
+.hw-plant { z-index: 0; right: 0; top: 13cqw; width: 12cqw; height: 22cqw; background: radial-gradient(ellipse at 60% 50%, rgba(86,128,58,.65), rgba(60,90,40,.25) 55%, transparent 72%); filter: blur(10px); }
+.hw-stone { z-index: 1; background: linear-gradient(180deg, #3a3a3e 0%, #232326 18%, #1a1a1c 100%); border-top: .12cqw solid rgba(255,150,60,.55); box-shadow: 0 -.2cqw 1.6cqw rgba(255,122,20,.35); }
+.hw-s0 { left: 7.5cqw; top: 41.5cqw; width: 21.9cqw; height: 5cqw; background: linear-gradient(180deg, #4a4a4f, #2a2a2d); box-shadow: 0 -.2cqw 1.2cqw rgba(255,122,20,.2); }
+.hw-s1 { left: 29cqw; top: 40.1cqw; width: 26.6cqw; height: 7cqw; }
+.hw-s2 { left: 49.7cqw; top: 35.6cqw; width: 25.7cqw; height: 12cqw; }
+.hw-s3 { left: 69.6cqw; top: 31.5cqw; width: 22.8cqw; height: 16cqw; }
+.hw-laptop { z-index: 2; left: 76cqw; top: 40.4cqw; width: 24cqw; height: 5.9cqw; background: linear-gradient(100deg, #e5e7ea 0%, #a9adb3 45%, #5d6066 100%); clip-path: polygon(0 62%, 100% 0, 100% 100%, 12% 100%); opacity: .92; }
+.hw-path { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 .7cqw rgba(255,122,20,.8)); overflow: visible; }
+.hw-dots circle { fill: #fff3e6; stroke: #ff8a14; stroke-width: 5; filter: drop-shadow(0 0 8px rgba(255,138,20,.95)); }
+
+.hw-cards { position: absolute; z-index: 4; inset: 0; }
+.hw-card { position: absolute; display: block; box-sizing: border-box; padding: 1.4cqw 1.7cqw; overflow: hidden; border-radius: 2.1cqw; background: linear-gradient(180deg, #fbf8f4, #f4efe8);
+  color: #1b1b1b; box-shadow: 0 0 2.6cqw rgba(255,122,20,.28), 0 1.6cqw 3cqw rgba(0,0,0,.5); transition: translate .35s ease, box-shadow .35s ease; }
+.hw-card::after { position: absolute; right: 0; bottom: 0; width: 52%; height: 15%; background: linear-gradient(120deg, #ffc27a, #ff9b2e); border-top-left-radius: 100% 100%; opacity: .92; content: ""; }
+.hw-card::before { position: absolute; right: 0; bottom: 0; width: 66%; height: 9%; background: linear-gradient(120deg, #ffe0b8, #ffb768); border-top-left-radius: 100% 100%; opacity: .75; content: ""; }
+@media (hover: hover) { .hw-card:hover { translate: 0 -.8cqw; box-shadow: 0 0 3.6cqw rgba(255,122,20,.55), 0 2cqw 3.4cqw rgba(0,0,0,.55); } }
+.hw-top { position: relative; height: 6.6cqw; }
+.hw-num { display: inline-block; padding: .55cqw 1.35cqw; border-radius: 999px; background: linear-gradient(180deg, #fde0b8, #fbd09a); font-size: 1.45cqw; font-weight: 700; line-height: 1.25; color: #1b1b1b; }
+.hw-ico { position: absolute; top: -.2cqw; right: .5cqw; width: 5cqw; height: 5cqw; }
+.hw-ico svg { display: block; width: 100%; height: 100%; }
+.hw-card h3 { position: relative; z-index: 1; margin: 0 0 .8cqw; font: 700 1.62cqw/1.18 "Poppins", sans-serif; color: #111; }
+.hw-card p { position: relative; z-index: 1; margin: 0; font-size: 1.15cqw; line-height: 1.32; color: #4d4d4d; }
+.hw-c1 { left: 9.8cqw; top: 21.1cqw; width: 19.1cqw; height: 21.7cqw; }
+.hw-c2 { left: 30.25cqw; top: 17.3cqw; width: 19.4cqw; height: 22.7cqw; }
+.hw-c3 { left: 51.05cqw; top: 13.4cqw; width: 18.5cqw; height: 22.4cqw; }
+.hw-c4 { left: 70.8cqw; top: 8.9cqw; width: 18.4cqw; height: 22.6cqw; }
+.hw-c2 .hw-top, .hw-c3 .hw-top, .hw-c4 .hw-top { height: 6.3cqw; }
+
+@media (max-width: 1099.98px) {
+  html body .hw-section::after { display: none; }
+  html body .hw-stage { aspect-ratio: auto; container-type: normal; padding: 64px 22px 84px; }
+  .hw-art, .hw-path { display: none; }
+  .hw-head { position: static; }
+  .hw-eyebrow { gap: 12px; font-size: 13px; }
+  .hw-eyebrow span { width: 34px; height: 3px; }
+  html body #method.hw-section h2 { margin: 14px 0 12px; font-size: clamp(32px, 8.4vw, 54px); }
+  html body #method.hw-section .hw-head p { font-size: clamp(15px, 3.6vw, 20px); }
+  .hw-head p br { display: none; }
+  .hw-cards { position: relative; inset: auto; display: grid; gap: 22px; max-width: 640px; margin: 40px auto 0 0; padding-left: 30px; }
+  .hw-cards::before { position: absolute; top: 14px; bottom: 14px; left: 6px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, rgba(255,138,20,.2), #ff8a14 30%, #ffb066); box-shadow: 0 0 14px rgba(255,138,20,.8); content: ""; }
+  .hw-card { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; padding: 18px 20px 24px; border-radius: 22px; box-shadow: 0 0 22px rgba(255,122,20,.25), 0 14px 28px rgba(0,0,0,.45); }
+  .hw-card + .hw-card { margin-top: 0; }
+  .hw-c2 { margin-left: 14px; } .hw-c3 { margin-left: 28px; } .hw-c4 { margin-left: 42px; }
+  .hw-card .hw-top { position: absolute; inset: 0; height: auto; pointer-events: none; }
+  .hw-card::before, .hw-card::after { z-index: 0; }
+  .hw-card > .hw-top > .hw-num { position: absolute; top: 18px; left: 20px; padding: 4px 14px; font-size: 14px; }
+  .hw-card .hw-ico { top: 14px; right: 18px; width: 52px; height: 52px; }
+  .hw-card h3 { margin: 46px 0 8px; font-size: 20px; }
+  .hw-card p { font-size: 15px; line-height: 1.5; }
+  .hw-card h3 br { display: none; }
+}
+
+/* ==========================================================================
+   v8.0 — HERO BANNER (all screen sizes), built like balsamcreativetec.com:
+   a full-bleed photo with a dark overlay; heading, text and buttons sit on top
+   in white, vertically centred in the banner. (Replaces the earlier v7.1/v7.2.)
+   ========================================================================== */
+html body .executive-hero { position: relative !important; display: flex !important; align-items: center !important; min-height: max(640px, 100vh) !important; padding: 120px 0 110px !important; overflow: hidden; background: #14161a !important; }
+html body .executive-hero .container { position: static !important; width: 100% !important; z-index: auto !important; }
+html body .executive-hero .min-vh-hero { display: flex !important; align-items: center !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+html body .executive-hero .hero-copy { position: relative !important; z-index: 4 !important; flex: 0 0 auto !important; width: min(100%, 720px) !important; max-width: none !important; padding-top: 0 !important; padding-bottom: 0 !important; text-align: left !important; }
+html body .executive-hero .min-vh-hero > .hero-visual,
+html body .executive-hero .hero-visual { position: absolute !important; z-index: 0 !important; inset: 0 !important; width: 100% !important; max-width: none !important; height: 100% !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
+html body .executive-hero .hero-visual .hero-image-wrap { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; overflow: hidden !important; border-radius: 0 !important; background: #14161a !important; box-shadow: none !important; }
+html body .executive-hero .hero-visual .hero-image-wrap::before { display: none !important; }
+html body .executive-hero .hero-visual .hero-image-wrap::after { content: "" !important; display: block !important; position: absolute !important; z-index: 3; top: 0 !important; left: 0 !important; right: auto !important; bottom: auto !important; width: 100% !important; height: 100% !important; pointer-events: none; background: linear-gradient(90deg, rgba(8,10,14,.88) 0%, rgba(8,10,14,.76) 48%, rgba(8,10,14,.58) 100%) !important; }
+html body .executive-hero .hero-visual .hero-image-wrap img { position: absolute !important; z-index: 1; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; object-fit: cover !important; object-position: 55% 40% !important; transform: none !important; -webkit-mask-image: none !important; mask-image: none !important; filter: none !important; }
+html body .executive-hero .hero-chip { display: none !important; }
+html body .executive-hero .eyebrow { color: #fff !important; }
+html body .executive-hero h1, html body .executive-hero .hero-title-line { color: #fff !important; }
+html body .executive-hero h1 em, html body .executive-hero .hero-title-line em { color: #ff8a14 !important; }
+html body .executive-hero .hero-description { color: rgba(255,255,255,.9) !important; -webkit-text-fill-color: rgba(255,255,255,.9); background: none !important; -webkit-mask-image: none !important; mask-image: none !important; opacity: 1 !important; }
+html body .executive-hero .text-link, html body .executive-hero .hero-overview, html body .executive-hero .hero-overview * { color: #fff !important; }
+html body .executive-hero .hero-proof, html body .executive-hero .hero-proof span { color: #fff !important; }
+html body .executive-hero::before, html body .executive-hero::after { z-index: 6; }
+@media (max-width: 991.98px) {
+  html body .executive-hero { min-height: max(700px, 100svh) !important; padding: 104px 0 120px !important; }
+  html body .executive-hero .container { padding-left: 22px !important; padding-right: 22px !important; }
+  html body .executive-hero .hero-copy { padding-left: 0 !important; padding-right: 0 !important; }
+  html body .executive-hero .hero-visual .hero-image-wrap::after { background: linear-gradient(180deg, rgba(8,10,14,.84) 0%, rgba(8,10,14,.74) 55%, rgba(8,10,14,.62) 100%) !important; }
+  html body .executive-hero .hero-visual .hero-image-wrap img { object-position: 62% 50% !important; }
+  html body .executive-hero .hero-actions .hero-overview { background: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.55) !important; box-shadow: none !important; }
+  html body .executive-hero .hero-actions .hero-overview .overview-play { border-color: #fff !important; }
+  html body .executive-hero .hero-actions .hero-overview .overview-play i { color: #fff !important; }
+}
+
+/* v8.1 — desktop: text centred horizontally, bigger; photo sits lower so both faces stay visible */
+@media (min-width: 992px) {
+  html body .executive-hero { min-height: max(780px, 100vh) !important; padding: 130px 0 90px !important; align-items: flex-start !important; }
+  html body .executive-hero .container { display: flex !important; justify-content: center !important; }
+  html body .executive-hero .min-vh-hero { justify-content: center !important; width: 100% !important; }
+  html body .executive-hero .hero-copy { width: min(100%, 940px) !important; margin: 0 auto !important; text-align: center !important; }
+  html body .executive-hero .hero-copy .eyebrow, html body .executive-hero .hero-copy .hero-eyebrow { display: inline-flex !important; justify-content: center !important; font-size: clamp(14px, 1.2vw, 18px) !important; }
+  html body .executive-hero .hero-copy h1 { font-size: clamp(42px, min(5vw, 7.4vh), 72px) !important; line-height: 1.08 !important; margin-bottom: 18px !important; }
+  html body .executive-hero .hero-copy .hero-description, html body .executive-hero .hero-copy p.lead { margin-left: auto !important; margin-right: auto !important; font-size: clamp(16px, 2.3vh, 20px) !important; line-height: 1.55 !important; margin-bottom: 24px !important; }
+  html body .executive-hero .hero-copy .hero-actions, html body .executive-hero .hero-copy .hero-proof { justify-content: center !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .executive-hero .hero-copy .hero-proof { margin-top: 22px !important; }
+  html body .executive-hero .hero-visual .hero-image-wrap img { top: 46% !important; height: 54% !important; object-position: 50% 38% !important; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 30%) !important; }
+  html body .executive-hero .hero-visual .hero-image-wrap::after { background: linear-gradient(180deg, rgba(8,10,14,.86) 0%, rgba(8,10,14,.62) 50%, rgba(8,10,14,.30) 100%) !important; }
+}
+
+/* v8.2 — desktop: bigger, wider text block like balsamcreativetec.com hero */
+@media (min-width: 992px) {
+  html body .executive-hero { padding: 140px 0 120px !important; }
+  html body .executive-hero .hero-copy { width: min(100%, 1020px) !important; }
+  html body .executive-hero .hero-copy h1 { font-size: clamp(48px, min(6vw, 9.5vh), 92px) !important; line-height: 1.06 !important; margin-bottom: 24px !important; }
+  html body .executive-hero .hero-copy .hero-eyebrow, html body .executive-hero .hero-copy .eyebrow { font-size: clamp(14px, 1.3vw, 18px) !important; }
+  html body .executive-hero .hero-copy .hero-description, html body .executive-hero .hero-copy p.lead { font-size: clamp(17px, 1.55vw, 22px) !important; line-height: 1.6 !important; margin-bottom: 30px !important; }
+  html body .executive-hero .hero-actions .btn, html body .executive-hero .hero-actions a { font-size: clamp(16px, 1.2vw, 18px) !important; }
+}
+
+/* v8.3 — desktop: centred text block, sized so buttons fit in the first screen */
+@media (min-width: 992px) {
+  html body .executive-hero { padding: 130px 0 110px !important; }
+  html body .executive-hero .hero-copy { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .executive-hero .hero-copy h1 { font-size: clamp(44px, min(5.2vw, 8vh), 84px) !important; margin-bottom: 18px !important; }
+  html body .executive-hero .hero-copy .hero-description, html body .executive-hero .hero-copy p.lead { margin: 0 auto 24px !important; max-width: 720px !important; }
+  html body .executive-hero .hero-actions, html body .executive-hero .hero-proof { justify-content: center !important; }
+  html body .executive-hero .hero-proof { margin-top: 24px !important; }
+  html body .executive-hero .hero-image-wrap::after { background: linear-gradient(180deg, rgba(8,10,14,.84) 0%, rgba(8,10,14,.72) 55%, rgba(8,10,14,.6) 100%) !important; }
+}
+
+/* v8.4 — desktop: content clears the bottom wave; photo more visible */
+@media (min-width: 992px) {
+  html body .executive-hero { min-height: max(760px, 100vh) !important; padding: 125px 0 190px !important; }
+  html body .executive-hero .hero-copy h1 { font-size: clamp(40px, min(4.8vw, 7vh), 78px) !important; }
+  html body .executive-hero .hero-copy .hero-description, html body .executive-hero .hero-copy p.lead { font-size: clamp(16px, min(1.4vw, 2.4vh), 20px) !important; margin-bottom: 22px !important; }
+  html body .executive-hero .hero-proof { margin-top: 20px !important; }
+  html body .executive-hero .hero-copy h1, html body .executive-hero .hero-copy p { text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+  html body .executive-hero .hero-image-wrap::after { background: linear-gradient(180deg, rgba(8,10,14,.78) 0%, rgba(8,10,14,.5) 45%, rgba(8,10,14,.42) 100%) !important; }
+}
