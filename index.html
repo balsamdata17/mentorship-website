@@ -14,7 +14,7 @@
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-  <link href="assets/css/main.css?v=503" rel="stylesheet">
+  <link href="assets/css/main.css?v=910" rel="stylesheet">
   <link href="assets/css/hero-banner.css?v=8" rel="stylesheet">
   <style>
     /* Programmes circles: icon size + text colour to match the approved design */
@@ -22,6 +22,38 @@
     html body .pkg-c3 svg { width: 16.5cqw; height: 16.5cqw; }
     html body .pkg-circle p { color: #fff; }
   </style>
+<style id="hero-v91">
+/* ==========================================================================
+   v9.1 — HERO (.bh): photo fully visible, text overlaid on the photo
+   Desktop: whole photo shown at the right, soft dark fade behind the text.
+   Tablet / phone: photo full-bleed behind the text (like the reference).
+   ========================================================================== */
+@media (min-width: 992px) {
+  html body .bh { min-height: 0 !important; justify-content: center; padding: calc(var(--bh-hdr) + 2.2vw) 0 8vw !important; background: #14161a; }
+  html body .bh .bh-slide-bg { filter: blur(26px) brightness(.55); }
+  html body .bh .bh-slide-img { top: 0 !important; bottom: 0 !important; right: 0 !important; left: auto !important; width: auto !important; height: 100% !important; min-height: 0 !important; max-width: none !important; object-fit: cover !important; object-position: right center !important; }
+  html body .bh .bh-overlay { background: linear-gradient(90deg, rgba(10,12,16,.88) 0%, rgba(10,12,16,.72) 26%, rgba(10,12,16,.34) 50%, rgba(10,12,16,0) 72%), linear-gradient(180deg, rgba(10,12,16,.22) 0%, rgba(10,12,16,0) 28%, rgba(10,12,16,.18) 100%) !important; }
+  html body .bh .bh-copy { max-width: 46vw; }
+  html body .bh .bh-lead { max-width: 38vw; }
+  html body .bh .bh-copy h1, html body .bh .bh-lead, html body .bh .bh-eyebrow { text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+}
+
+@media (max-width: 991.98px) {
+  html body .bh { position: relative; display: flex; flex-direction: column; justify-content: flex-start; min-height: 0 !important; padding: calc(var(--bh-hdr) + 26px) 0 48vw !important; background: #14161a; }
+  /* whole photo sits at the bottom of the banner; text overlays its soft dark top */
+  html body .bh .bh-slides { position: absolute !important; top: auto !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: 100% !important; height: 57.2vw !important; aspect-ratio: auto !important; margin: 0 !important; order: 0; }
+  html body .bh .bh-slides::before { display: block !important; position: absolute; z-index: 2; top: 0; right: 0; left: 0; height: 60%; background: linear-gradient(180deg, #14161a 0%, rgba(20,22,26,.82) 35%, rgba(20,22,26,0) 100%); content: ""; pointer-events: none; }
+  html body .bh .bh-slide-bg { display: none !important; }
+  html body .bh .bh-slide-img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; object-fit: cover !important; object-position: center center !important; }
+  html body .bh .bh-overlay { display: none !important; }
+  html body .bh .bh-inner { order: 0; position: relative; z-index: 3; padding: 0 22px !important; }
+  html body .bh .bh-copy h1, html body .bh .bh-lead, html body .bh .bh-eyebrow { text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  html body .bh .bh-wave { z-index: 4; }
+}
+@media (max-width: 575.98px) {
+  html body .bh .bh-inner { padding: 0 18px !important; }
+}
+</style>
 </head>
 <body class="balsam-page">
   <header id="header" class="header fixed-top">
