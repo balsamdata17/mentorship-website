@@ -4783,3 +4783,64 @@ html body .pkg-meta > div { gap: 6px; padding: 0 6px; }
 /* v9.7 keep "Most Popular" badge clear of the hover line */
 html body .pkg-badge { z-index: 8 !important; }
 html body .pkg-card.pkg-featured::before { left: 8%; right: 42%; }
+/* ==========================================================================
+   v10.0 — RESPONSIVE NORMALISATION (tablet + mobile only; desktop untouched)
+   One shared side gutter for every section so all pages line up the same way.
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  :root { --g: 22px; }
+  html body main .container,
+  html body main .container-xl,
+  html body .footer .container { width: 100% !important; max-width: 100% !important; padding-left: var(--g) !important; padding-right: var(--g) !important; }
+  html body .pkg-banner-inner { max-width: 100% !important; padding-left: var(--g) !important; padding-right: var(--g) !important; }
+  html body .hw-stage { padding-left: var(--g) !important; padding-right: var(--g) !important; }
+  html body .bh .bh-inner { padding-left: var(--g) !important; padding-right: var(--g) !important; }
+
+  /* every card list uses the full content width and the same gap */
+  html body .pkg-grid { max-width: 100% !important; gap: 22px !important; }
+  html body .wb-grid { max-width: 100% !important; gap: 22px !important; }
+  html body .challenge-grid, html body .why-grid { gap: 16px !important; }
+  html body .hw-cards { max-width: 100% !important; }
+  html body .about-panel { padding-left: 24px !important; padding-right: 24px !important; }
+  html body .why-section .row { margin-left: 0; margin-right: 0; }
+  html body .why-section .row > [class*="col-"] { padding-left: 0; padding-right: 0; }
+  html body .challenge-heading, html body .pkg-head, html body .wb-head { max-width: 100%; }
+}
+@media (max-width: 575.98px) {
+  :root { --g: 16px; }
+  html body .about-panel { padding: 24px 18px !important; }
+}
+
+/* phone carousels: arrows sit inside the gutter, cards keep natural height (no empty gap) */
+@media (max-width: 767.98px) {
+  html body .ms-wrap { width: 100%; max-width: 100% !important; }
+  html body .ms-track { align-items: flex-start !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html body .ms-nav.ms-prev, html body .ms-pkg .ms-nav.ms-prev { left: 6px; }
+  html body .ms-nav.ms-next, html body .ms-pkg .ms-nav.ms-next { right: 6px; }
+  html body .pkg-meta { margin-top: 0 !important; }
+  html body .pkg-includes { flex: 0 0 auto !important; }
+  /* How-it-works staircase: same card width on small screens */
+  html body .hw-c2, html body .hw-c3, html body .hw-c4 { margin-left: 0 !important; }
+  html body .hw-cards { padding-left: 22px; }
+  /* challenge cards: same inner padding as the other card lists */
+  html body .challenge-grid article { padding: 14px 14px !important; }
+}
+/* keep the package title row from squeezing the illustration on narrow phones */
+@media (max-width: 400px) {
+  html body .pkg-top { gap: 8px; }
+  html body .pkg-art { width: 78px !important; }
+  html body .pkg-top-text p { font-size: 13px; }
+  html body .bh h1 { font-size: clamp(28px, 8.4vw, 34px); }
+}
+/* nothing may be wider than the screen */
+html, body.balsam-page { overflow-x: hidden; }
+img, svg, video { max-width: 100%; }
+
+/* package arrows move beside the dots so they never cover the card text */
+@media (max-width: 767.98px) {
+  html body .ms-pkg .ms-nav { top: auto !important; bottom: -8px; width: 34px; height: 34px; }
+  html body .ms-pkg .ms-nav.ms-prev { left: calc(50% - 74px) !important; }
+  html body .ms-pkg .ms-nav.ms-next { right: calc(50% - 74px) !important; }
+  html body .ms-pkg .ms-dots { height: 34px; align-items: center; }
+  html body .ms-pkg .ms-track { padding-bottom: 14px !important; }
+}
