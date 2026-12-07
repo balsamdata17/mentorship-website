@@ -5004,3 +5004,94 @@ html body .wy-text h3 { font-size: calc(25.5 * var(--u)); white-space: nowrap; }
   html body .whatsapp-float { width: 44px !important; height: 44px !important; right: 10px !important; bottom: 12px !important; font-size: 24px !important; }
   html body .sa-one { width: 36px !important; height: 36px !important; right: 14px !important; bottom: 64px !important; }
 }
+
+/* ---- Fix: sharper "Who can benefit" photos ---- */
+.wb-photo img { image-rendering: auto; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(0); }
+
+/* ---- Fix: process section - an arrow for every step ---- */
+/* desktop: arrowheads (same shape as the end arrow) sit on the path just before each step dot */
+.hw-anim.hw-live .hw-arrow.hw-ar1 { transition: opacity .5s ease .5s; }
+.hw-anim.hw-live .hw-arrow.hw-ar2 { transition: opacity .5s ease 1.1s; }
+.hw-anim.hw-live .hw-arrow.hw-ar3 { transition: opacity .5s ease 1.7s; }
+.hw-anim.hw-live .hw-arrow.hw-ar4 { transition: opacity .5s ease 2.2s; }
+.hw-arrow { filter: drop-shadow(0 0 6px rgba(255,138,20,.85)); }
+
+/* phones: down-pointing arrowhead on the vertical line for every step (same arrowhead shape) */
+@media (max-width: 699.98px) {
+  html body .hw-card { overflow: visible; }
+  html body .hw-card::after { border-radius: 0 0 22px 22px; }
+  html body .hw-card::before,
+  html body .hw-cards::after {
+    position: absolute; z-index: 6; width: 18px; height: 18px; content: "";
+    background: #ffb066; filter: drop-shadow(0 0 6px rgba(255,138,20,.9));
+    clip-path: polygon(50% 100%, 0 12%, 50% 36%, 100% 12%);
+    pointer-events: none;
+  }
+  html body .hw-card::before { top: 50%; left: -23px; margin-top: -9px; }
+  html body .hw-cards::after { bottom: 2px; left: -2px; }
+}
+
+/* tablets (2 columns): arrow in the gap between the two cards of each row */
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  html body .hw-card { overflow: visible; }
+  html body .hw-card::after { border-radius: 0 0 22px 22px; }
+  html body .hw-card:nth-child(odd)::before {
+    position: absolute; z-index: 6; top: 50%; right: -20px; width: 18px; height: 18px; margin-top: -9px; content: "";
+    background: #ffb066; filter: drop-shadow(0 0 6px rgba(255,138,20,.9));
+    clip-path: polygon(100% 50%, 12% 0, 36% 50%, 12% 100%);
+    pointer-events: none;
+  }
+}
+
+
+/* ---- Fix: head no longer cut off in the "Why choose" and "About" photos (tablet + mobile) ---- */
+@media (max-width: 991.98px) {
+  /* anchor the photo to the TOP so the head is always visible; only the bottom edge is trimmed */
+  .wy-photo { aspect-ratio: 850 / 800; }
+  .wy-photo img { top: -19%; bottom: auto; left: 0; width: 106%; height: auto; }
+  .ab-photo { aspect-ratio: 1 / 1; }
+  .ab-photo img { top: 0; bottom: auto; left: 0; width: 125%; height: auto; }
+}
+
+/* ---- Fix: mobile "Who can benefit" photos - show the image at its natural ratio (no extra zoom/crop = sharper) ---- */
+@media (max-width: 767.98px) {
+  html body .wb-photo { aspect-ratio: 329 / 154; }
+  html body .wb-icon { top: 32.8cqw; left: 4.5cqw; width: 28cqw; height: 28cqw; }
+  html body .wb-icon svg { width: 13.5cqw; height: 13.5cqw; }
+  html body .wb-body { padding: calc(14cqw + 14px) 22px 36px; }
+  html body .wb-photo img { transform: none; }
+  /* carousel arrows: centred on the (now shorter) photo so they never touch the icon circle */
+  html body .ms-who .ms-nav { top: calc(min(420px, 100vw - 32px) * .234 - 18px); }
+}
+/* ---- v9.8 "Why choose" right-hand icons: same artwork as the sample (group, target+arrow, AI chip, bars+arrow) ---- */
+.wy-ico svg { width: calc(66 * var(--u)); height: calc(66 * var(--u)); overflow: visible; }
+@media (max-width: 991.98px) { .wy-ico svg { width: 30px; height: 30px; } }
+@media (max-width: 575.98px) { .wy-ico svg { width: 26px; height: 26px; } }
+
+/* ---- Why section: rounded, lightly shaded cards ---- */
+html body .wy-item { border: 1px solid #fbdcc9; border-radius: 999px; background: linear-gradient(100deg, #ffffff 0%, #fff3ea 100%); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(244,90,6,.18), 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(23,25,29,.05), inset 0 1px 0 rgba(255,255,255,.9); }
+html body .wy-pic { box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(244,90,6,.22), 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(23,25,29,.08); }
+@media (hover: hover) { html body .wy-item:hover { box-shadow: 0 0 0 4px rgba(244,90,6,.08), 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(244,90,6,.2); } }
+
+/* ---- Footer open hours: Sunday closed in orange ---- */
+.footer-pro .fp-hours b.closed { color: #f45a06; }
+
+/* ---- Sections 6, 7, 8 (Why, About, Final CTA): smaller, balanced type ---- */
+@media (min-width: 992px) {
+  html body .wy-eyebrow, html body .ab-eyebrow { font-size: calc(17 * var(--u)); }
+  html body .wy-copy h2 { font-size: calc(38 * var(--u)); }
+  html body .ab-copy h2 { font-size: calc(40 * var(--u)); }
+  html body .wy-copy p, html body .ab-copy p { font-size: calc(18 * var(--u)); line-height: 1.45; }
+  html body .wy-text h3 { font-size: calc(21 * var(--u)); }
+  html body .wy-text p { font-size: calc(15.5 * var(--u)); }
+  html body .ab-stats b { font-size: calc(32 * var(--u)); }
+  html body .ab-stats span { font-size: calc(16 * var(--u)); }
+}
+html body .final-cta h2 { font-size: clamp(28px, 3.1vw, 44px); }
+html body .final-cta p { font-size: clamp(14px, 1.05vw, 16px); }
+html body .final-cta .btn-primary-orange { font-size: 15px; }
+@media (max-width: 991.98px) {
+  html body .final-cta h2 { font-size: clamp(26px, 5vw, 34px); }
+  html body .wy-copy h2, html body .ab-copy h2 { font-size: clamp(24px, 5vw, 32px) !important; }
+}
+@media (min-width: 992px) { html body .ab-stats { top: calc(545 * var(--u)); } }
