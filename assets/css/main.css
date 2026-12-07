@@ -4618,7 +4618,6 @@ html body .bh h1 em { color: #ff6a10; font-style: normal; }
 .bh-copy h1 .hero-title-line:nth-child(2) { animation-delay: .18s; }
 .bh-copy h1 .hero-title-line:nth-child(3) { animation-delay: .28s; }
 .bh-lead { animation-delay: .4s; } .bh-actions { animation-delay: .5s; } .bh-proof { animation-delay: .6s; } .bh-chips { animation-delay: .7s; }
-@media (prefers-reduced-motion: reduce) { .bh-eyebrow, .bh-copy h1 .hero-title-line, .bh-lead, .bh-actions, .bh-proof, .bh-chips { animation: none; } .bh-slide { transition: none; } }
 
 /* header height token */
 @media (min-width: 768px) { html body .bh { --bh-hdr: 72px; } }
@@ -4688,17 +4687,99 @@ html body .bh h1 em { color: #ff6a10; font-style: normal; }
 }
 
 @media (max-width: 991.98px) {
-  html body .bh { position: relative; display: flex; flex-direction: column; justify-content: flex-start; min-height: 0 !important; padding: calc(var(--bh-hdr) + 26px) 0 48vw !important; background: #14161a; }
-  /* whole photo sits at the bottom of the banner; text overlays its soft dark top */
-  html body .bh .bh-slides { position: absolute !important; top: auto !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: 100% !important; height: 57.2vw !important; aspect-ratio: auto !important; margin: 0 !important; order: 0; }
-  html body .bh .bh-slides::before { display: block !important; position: absolute; z-index: 2; top: 0; right: 0; left: 0; height: 60%; background: linear-gradient(180deg, #14161a 0%, rgba(20,22,26,.82) 35%, rgba(20,22,26,0) 100%); content: ""; pointer-events: none; }
-  html body .bh .bh-slide-bg { display: none !important; }
-  html body .bh .bh-slide-img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; object-fit: cover !important; object-position: center center !important; }
-  html body .bh .bh-overlay { display: none !important; }
+  html body .bh { position: relative; display: flex; flex-direction: column; justify-content: flex-start; min-height: 0 !important; padding: calc(var(--bh-hdr) + 26px) 0 26vw !important; background: #14161a; }
+  /* full (uncropped) photo at the bottom, blurred copy of it fills the rest, text sits on top of both */
+  html body .bh .bh-slides { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; margin: 0 !important; order: 0; }
+  html body .bh .bh-slides::before { display: none !important; }
+  html body .bh .bh-slide-bg { display: block !important; position: absolute; inset: -20px; background-position: center bottom; background-size: cover; filter: blur(18px) brightness(.5); }
+  html body .bh .bh-slide-img { position: absolute !important; top: auto !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: 100% !important; height: 57.2vw !important; min-height: 0 !important; object-fit: cover !important; object-position: center center !important; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+  html body .bh .bh-overlay { display: block !important; background: linear-gradient(180deg, rgba(10,12,16,.80) 0%, rgba(10,12,16,.52) 55%, rgba(10,12,16,.32) 100%) !important; }
   html body .bh .bh-inner { order: 0; position: relative; z-index: 3; padding: 0 22px !important; }
-  html body .bh .bh-copy h1, html body .bh .bh-lead, html body .bh .bh-eyebrow { text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  html body .bh .bh-copy h1, html body .bh .bh-lead, html body .bh .bh-eyebrow, html body .bh .bh-proof b, html body .bh .bh-watch b { text-shadow: 0 2px 12px rgba(0,0,0,.6); }
   html body .bh .bh-wave { z-index: 4; }
 }
 @media (max-width: 575.98px) {
   html body .bh .bh-inner { padding: 0 18px !important; }
 }
+
+/* ==========================================================================
+   v9.2 — HERO entrance effect (plays on every open / refresh)
+   ========================================================================== */
+@keyframes bhSlideIn { from { opacity: 0; transform: translateX(-46px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes bhFadeUp  { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes bhPop     { 0% { opacity: 0; transform: scale(.88) translateY(14px); } 60% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes bhBar     { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes bhPhoto   { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes bhGlow    { 0%, 100% { box-shadow: 0 .8vw 2vw rgba(244,90,6,.30); } 50% { box-shadow: 0 .8vw 2.6vw rgba(244,90,6,.55); } }
+
+html body .bh .bh-eyebrow { animation: bhSlideIn .8s cubic-bezier(.16,1,.3,1) .15s both !important; }
+html body .bh .bh-eyebrow::before { transform-origin: top; animation: bhBar .6s ease .1s both; }
+html body .bh .bh-copy h1 .hero-title-line { animation: bhSlideIn .9s cubic-bezier(.16,1,.3,1) both !important; }
+html body .bh .bh-copy h1 .hero-title-line:nth-child(1) { animation-delay: .35s !important; }
+html body .bh .bh-copy h1 .hero-title-line:nth-child(2) { animation-delay: .55s !important; }
+html body .bh .bh-copy h1 .hero-title-line:nth-child(3) { animation-delay: .75s !important; }
+html body .bh .bh-lead { animation: bhFadeUp .9s cubic-bezier(.16,1,.3,1) 1s both !important; }
+html body .bh .bh-actions { animation: bhPop .8s cubic-bezier(.16,1,.3,1) 1.25s both !important; }
+html body .bh .bh-btn { animation: bhGlow 2.8s ease-in-out 2.4s infinite; }
+html body .bh .bh-proof { animation: bhFadeUp .9s cubic-bezier(.16,1,.3,1) 1.5s both !important; }
+html body .bh .bh-slide-img { animation: bhPhoto 1.6s cubic-bezier(.16,1,.3,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .bh .bh-eyebrow, html body .bh .bh-eyebrow::before, html body .bh .bh-copy h1 .hero-title-line, html body .bh .bh-lead, html body .bh .bh-actions, html body .bh .bh-btn, html body .bh .bh-proof, html body .bh .bh-slide-img { animation: none !important; }
+}
+
+/* ---- v9.2 load / refresh effects for the hero ---- */
+@keyframes bhRise { from { opacity: 0; transform: translateY(38px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes bhSlideIn { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+@keyframes bhZoom { from { transform: scale(1.12); opacity: .35; } to { transform: scale(1); opacity: 1; } }
+@keyframes bhPop { from { opacity: 0; transform: translateY(22px) scale(.94); } to { opacity: 1; transform: none; } }
+html body .bh .bh-slide-img, html body .bh .bh-slide-bg { animation: bhZoom 1.6s cubic-bezier(.16,1,.3,1) both; }
+html body .bh .bh-eyebrow { animation: bhSlideIn .8s cubic-bezier(.16,1,.3,1) .05s both; }
+html body .bh .bh-copy h1 .hero-title-line { animation-duration: 1s; }
+html body .bh .bh-lead { animation-duration: .95s; }
+html body .bh .bh-actions { animation: bhPop .9s cubic-bezier(.16,1,.3,1) .62s both; }
+html body .bh .bh-proof li { animation: bhPop .8s cubic-bezier(.16,1,.3,1) both; }
+html body .bh .bh-proof li:nth-child(1) { animation-delay: .8s; } html body .bh .bh-proof li:nth-child(2) { animation-delay: .92s; } html body .bh .bh-proof li:nth-child(3) { animation-delay: 1.04s; }
+html body .bh .bh-proof { animation: none; }
+
+/* ---- v9.3 card hover: lift + orange outline on every card ---- */
+@media (hover: hover) {
+  html body .pkg-card, html body .challenge-grid article, html body .why-grid article, html body .wb-card, html body .about-panel { transition: translate .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease, background-color .3s ease; }
+  html body .pkg-card:hover { translate: 0 -10px; border: 2px solid #f45a06 !important; background: linear-gradient(180deg,#fff3ea 0%,#fff 32%) !important; box-shadow: 0 0 0 4px rgba(244,90,6,.12), 0 26px 54px rgba(244,90,6,.22) !important; }
+  html body .pkg-card:hover .pkg-btn { border-color: transparent; background: linear-gradient(90deg,#f45a06,#ff7a1a); color: #fff; box-shadow: 0 12px 26px rgba(244,90,6,.3); }
+  html body .pkg-card:hover .pkg-art { transform: scale(1.06); }
+  html body .pkg-card .pkg-art { transition: transform .35s ease; }
+  html body .challenge-grid article:hover { translate: 0 -8px; transform: none; border-color: #f45a06 !important; box-shadow: 0 0 0 3px rgba(244,90,6,.18), 0 22px 44px rgba(244,90,6,.22); }
+  html body .why-grid article:hover { translate: 0 -8px; transform: none; border-color: #f45a06 !important; box-shadow: 0 0 0 3px rgba(244,90,6,.25), 0 22px 44px rgba(0,0,0,.3); }
+  html body .wb-card:hover { translate: 0 -10px; transform: none; border-color: #f45a06 !important; box-shadow: 0 0 0 3px rgba(244,90,6,.2), 0 28px 52px rgba(244,90,6,.22); }
+}
+
+html.js-fx body .bh .bh-slide-img, html.js-fx body .bh .bh-slide-bg, html.js-fx body .bh .bh-eyebrow, html.js-fx body .bh .bh-copy h1 .hero-title-line, html.js-fx body .bh .bh-lead, html.js-fx body .bh .bh-actions, html.js-fx body .bh .bh-proof li { animation: none !important; }
+
+/* ---- v9.4 package cards: even list spacing, tidy duration/session text ---- */
+html body .pkg-includes ul { align-content: start !important; gap: 12px !important; }
+html body .pkg-meta b { white-space: normal; line-height: 1.3; }
+html body .pkg-meta b em { display: block; font-style: normal; font-weight: 600; font-size: .92em; color: #5b5f66; }
+
+/* ---- v9.5 orange top line that slides in when the cursor is on a card ---- */
+html body .pkg-card, html body .challenge-grid article, html body .why-grid article { position: relative; }
+html body .pkg-card::before, html body .challenge-grid article::before, html body .why-grid article::before { content: ""; position: absolute; z-index: 5; top: -2px; left: 12%; right: 12%; height: 5px; border-radius: 0 0 8px 8px; background: linear-gradient(90deg, #f45a06, #ffa03a); transform: scaleX(0); transform-origin: center; transition: transform .4s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+@media (hover: hover) {
+  html body .pkg-card:hover::before, html body .challenge-grid article:hover::before, html body .why-grid article:hover::before { transform: scaleX(1); }
+}
+
+/* ---- v9.6 package cards like the sample: "60 Minutes (2 / Month)" on ONE line, box sized to its list ---- */
+html body .pkg-meta { grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr) !important; margin-top: auto !important; }
+html body .pkg-meta > div { gap: 8px; padding: 0 8px; }
+html body .pkg-meta b { white-space: nowrap !important; font-size: clamp(10.5px, .92vw, 13px) !important; }
+html body .pkg-meta small { white-space: nowrap; font-size: clamp(9.5px, .8vw, 11.5px) !important; }
+html body .pkg-includes { flex: 0 0 auto !important; margin-bottom: 22px !important; }
+html body .pkg-includes ul { gap: 11px !important; }
+@media (max-width: 575.98px) { html body .pkg-meta b { font-size: 12px !important; } html body .pkg-meta small { font-size: 10.5px !important; } }
+html body .pkg-meta { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr) !important; }
+html body .pkg-meta small { white-space: normal !important; }
+html body .pkg-meta i { font-size: clamp(17px, 1.5vw, 22px) !important; flex: 0 0 auto; }
+html body .pkg-meta > div { gap: 6px; padding: 0 6px; }
+/* v9.7 keep "Most Popular" badge clear of the hover line */
+html body .pkg-badge { z-index: 8 !important; }
+html body .pkg-card.pkg-featured::before { left: 8%; right: 42%; }
