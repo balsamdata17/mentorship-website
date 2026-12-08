@@ -5111,3 +5111,46 @@ html body .ab-section .ab-stats { order: 2 !important; max-width: 560px !importa
   html body .ab-section .ab-stats b { font-size: clamp(30px, 2.6vw, 42px) !important; }
   html body .ab-section .ab-stats span { font-size: clamp(14px, 1.05vw, 17px) !important; }
 }
+
+/* ---- v9.12 Footer: larger text + live Open / Closed status ---- */
+html body .footer.footer-pro { font-size: 17px; }
+.footer-pro .fp-about, .footer-pro .fp-talk p { font-size: 17px; line-height: 1.7; }
+.footer-pro h4 { font-size: 22px; margin-bottom: 26px; }
+.footer-pro .fp-contact li { font-size: 17px; }
+.footer-pro .fp-contact i { flex-basis: 40px; width: 40px; height: 40px; font-size: 17px; }
+.footer-pro .fp-contact a, .footer-pro .fp-contact span { padding-top: 8px; font-size: 17px; }
+.footer-pro .fp-hours li { font-size: 17px; padding: 14px 8px; border-radius: 8px; }
+.footer-pro .fp-hours li:first-child { padding-top: 14px; }
+.footer-pro .fp-hours li.is-today { background: rgba(244,90,6,.14); border-bottom-color: transparent; }
+.footer-pro .fp-hours li.is-today span { color: #fff; font-weight: 600; }
+.footer-pro .fp-hours b { font-size: 17px; }
+.footer-pro .fp-status { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.footer-pro .fp-status i { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: currentColor; }
+.footer-pro .fp-status:empty { display: none; }
+.footer-pro .fp-status.is-open { background: rgba(37,211,102,.14); color: #4be08a; }
+.footer-pro .fp-status.is-open i { box-shadow: 0 0 0 4px rgba(37,211,102,.22); }
+.footer-pro .fp-status.is-closed { background: rgba(244,90,6,.16); color: #ff8a3d; }
+.footer-pro .fp-links li { margin-bottom: 14px; }
+.footer-pro .fp-links a { font-size: 17px; }
+.footer-pro .fp-btn { min-height: 54px; font-size: 17px; }
+.footer-pro .fp-social a { width: 46px; height: 46px; font-size: 19px; }
+.footer-pro .fp-bottom { font-size: 16px; }
+@media (max-width: 575.98px) { .footer-pro h4 { font-size: 21px; } .footer-pro .fp-status { font-size: 14.5px; } }
+@media (min-width: 1200px) { .footer-pro .fp-grid { grid-template-columns: 1.15fr 1.2fr .95fr 1.05fr; gap: 40px; } }
+.footer-pro .fp-hours li span, .footer-pro .fp-hours li b { white-space: nowrap; }
+.footer-pro .fp-status { white-space: nowrap; }
+@media (max-width: 400px) { .footer-pro .fp-status { white-space: normal; } }
+@media (min-width: 1200px) { .footer-pro .fp-grid { grid-template-columns: 1.1fr 1.1fr .9fr 1.25fr; } }
+.footer-pro .fp-btn { white-space: nowrap; }
+
+/* ---- v9.13 Footer logo: white-lettered logo straight on the dark footer (no white box) ---- */
+.footer-pro .fp-logo { padding: 0; border-radius: 0; background: transparent; }
+.footer-pro .fp-logo img { width: 200px; height: auto; }
+@media (max-width: 575.98px) { .footer-pro .fp-logo img { width: 180px; } }
+/* ---- Footer: balanced side spacing (wider container, even gutters) ---- */
+@media (min-width: 992px) {
+  html body .footer.footer-pro .container { width: 100%; max-width: 1640px; padding-left: clamp(32px, 4vw, 64px); padding-right: clamp(32px, 4vw, 64px); }
+  html body .footer-pro .fp-grid { grid-template-columns: 1.3fr 1.1fr .95fr 1.15fr; gap: clamp(32px, 3.4vw, 56px); }
+  html body .footer-pro .fp-bottom { padding-right: 84px; }
+}
+html body .footer-pro .fp-logo img { width: clamp(170px, 14vw, 210px); height: auto; }
