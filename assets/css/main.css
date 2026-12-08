@@ -5162,3 +5162,31 @@ html body .footer-pro .fp-logo img { width: clamp(170px, 14vw, 210px); height: a
   html body .ms-pkg .ms-nav.ms-next { right: 0 !important; left: auto !important; }
   html body .ms-pkg .ms-dots { margin-top: -6px; padding-bottom: 6px; }
 }
+
+/* Footer: balanced font sizes */
+@media (min-width: 1200px) {
+  html body .footer.footer-pro,
+  html body .footer-pro .fp-about, html body .footer-pro .fp-talk p,
+  html body .footer-pro .fp-contact li, html body .footer-pro .fp-contact a,
+  html body .footer-pro .fp-contact span, html body .footer-pro .fp-hours li,
+  html body .footer-pro .fp-hours b, html body .footer-pro .fp-links a,
+  html body .footer-pro .fp-btn { font-size: 16px; }
+  html body .footer-pro h4 { font-size: 20px; }
+}
+@media (max-width: 1199.98px) {
+  html body .footer.footer-pro,
+  html body .footer-pro .fp-about, html body .footer-pro .fp-talk p,
+  html body .footer-pro .fp-contact li, html body .footer-pro .fp-contact a,
+  html body .footer-pro .fp-contact span, html body .footer-pro .fp-hours li,
+  html body .footer-pro .fp-hours b, html body .footer-pro .fp-links a,
+  html body .footer-pro .fp-btn { font-size: 15px; }
+  html body .footer-pro h4 { font-size: 19px; margin-bottom: 20px; }
+  html body .footer-pro .fp-status { font-size: 13.5px; }
+  html body .footer-pro .fp-bottom { font-size: 13.5px; }
+}
+@media (max-width: 575.98px) {
+  html body .footer-pro .fp-grid { gap: 28px; padding: 40px 0 28px; }
+  html body .footer-pro .fp-contact i { flex-basis: 36px; width: 36px; height: 36px; font-size: 15px; }
+  html body .footer-pro .fp-contact a, html body .footer-pro .fp-contact span { padding-top: 6px; }
+  html body .footer-pro .fp-logo img { width: 160px; }
+}
