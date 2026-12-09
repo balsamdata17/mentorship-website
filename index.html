@@ -14,7 +14,7 @@
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-  <link href="assets/css/main.css?v=1009" rel="stylesheet">
+  <link href="assets/css/main.css?v=1100" rel="stylesheet">
   <link href="assets/css/hero-banner.css?v=8" rel="stylesheet">
   <style>
     /* Programmes circles: icon size + text colour to match the approved design */
@@ -135,6 +135,34 @@ html body .pkg-meta > div { gap: 6px; padding: 0 6px; }
 /* v9.7 keep "Most Popular" badge clear of the hover line */
 html body .pkg-badge { z-index: 8 !important; }
 html body .pkg-card.pkg-featured::before { left: 8%; right: 42%; }
+
+/* ==========================================================================
+   v12.0 - hero light blur overlay (whole photo) | Why: One-to-One first +
+   arrows on tablet/phone | responsive polish
+   ========================================================================== */
+/* 1) a LIGHT blur laid over the whole banner photo, every screen size */
+html body .bh .bh-slides::after { position: absolute; z-index: 2; inset: 0; content: ""; pointer-events: none; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); background: rgba(14,16,20,.04); }
+@media (max-width: 991.98px) {
+  html body .bh .bh-slide-bg { filter: blur(6px) brightness(.66) !important; }
+}
+/* ---- Hero spacing fix ---- */
+/* 1) more space between the header and the first line (BUSINESS GROWTH MENTORSHIP) */
+@media (min-width: 992px) {
+  html body .bh { padding-top: calc(var(--bh-hdr) + 4.6vw) !important; padding-bottom: 7vw !important; }
+}
+@media (max-width: 991.98px) {
+  html body .bh { padding-top: calc(var(--bh-hdr) + 40px) !important; }
+}
+
+/* 2) space between the eyebrow and the heading, and between the 3 heading lines */
+html body .bh .bh-eyebrow { margin-bottom: 2vw !important; }
+html body .bh h1 { line-height: 1.16 !important; margin-bottom: 2vw !important; }
+html body .bh h1 .hero-title-line + .hero-title-line { margin-top: .12em; }
+
+@media (max-width: 991.98px) {
+  html body .bh .bh-eyebrow { margin-bottom: 18px !important; }
+  html body .bh h1 { margin-bottom: 18px !important; }
+}
 </style>
 </head>
 <body class="balsam-page">
@@ -812,6 +840,37 @@ html body .pkg-card.pkg-featured::before { left: 8%; right: 42%; }
     out.className = 'fp-status ' + cls; out.innerHTML = '<i></i>' + msg;
   }
   update(); setInterval(update, 60000);
+})();
+</script>
+
+<script>
+/* About Balsam: numbers count up when the section scrolls into view */
+(function () {
+  var stats = document.querySelector('.ab-stats');
+  if (!stats) return;
+  var nums = [].slice.call(stats.querySelectorAll('b'));
+  var items = nums.map(function (b) {
+    var t = b.textContent.trim(), m = t.match(/^([\d,]+)(.*)$/);
+    return m ? { el: b, end: parseInt(m[1].replace(/,/g, ''), 10), suffix: m[2], comma: m[1].indexOf(',') > -1 } : null;
+  }).filter(Boolean);
+  function fmt(it, v) { return (it.comma ? v.toLocaleString('en-US') : String(v)) + it.suffix; }
+  function reset() { items.forEach(function (it) { it.el.textContent = fmt(it, 0); }); }
+  function run() {
+    var start = null, dur = 2200;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      items.forEach(function (it) { it.el.textContent = fmt(it, Math.round(it.end * e)); });
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  reset();
+  if (!('IntersectionObserver' in window)) { items.forEach(function (it) { it.el.textContent = fmt(it, it.end); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { reset(); run(); } });
+  }, { threshold: 0.45 });
+  io.observe(stats);
 })();
 </script>
 </body>

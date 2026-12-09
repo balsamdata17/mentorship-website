@@ -5190,3 +5190,24 @@ html body .footer-pro .fp-logo img { width: clamp(170px, 14vw, 210px); height: a
   html body .footer-pro .fp-contact a, html body .footer-pro .fp-contact span { padding-top: 6px; }
   html body .footer-pro .fp-logo img { width: 160px; }
 }
+/* ==========================================================================
+   v12.0 - hero light blur overlay (whole photo) | Why: One-to-One first +
+   arrows on tablet/phone | responsive polish
+   ========================================================================== */
+/* 1) a LIGHT blur laid over the whole banner photo, every screen size */
+html body .bh .bh-slides::after { position: absolute; z-index: 2; inset: 0; content: ""; pointer-events: none; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); background: rgba(14,16,20,.04); }
+@media (max-width: 991.98px) {
+  html body .bh .bh-slide-bg { filter: blur(6px) brightness(.66) !important; }
+}
+/* 2) Why choose Balsam - tablet + phone: the cards come first, photo after */
+@media (max-width: 991.98px) {
+  html body .wy-section .wy-copy { order: 1 !important; }
+  html body .wy-section .wy-list { order: 2 !important; position: relative; padding-left: 24px; }
+  html body .wy-section .wy-photo { order: 3 !important; }
+  /* the arrow (dot + arrowhead) for every card, like the desktop curve */
+  html body .wy-section .wy-list::before { position: absolute; top: 52px; bottom: 52px; left: 5px; width: 2px; border-radius: 2px; background: rgba(244,90,6,.55); content: ""; }
+  html body .wy-section .wy-item::before { position: absolute; z-index: 3; top: 50%; left: -24px; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #f45a06; content: ""; }
+  html body .wy-section .wy-item::after { position: absolute; z-index: 3; top: 50%; left: -11px; width: 0; height: 0; margin-top: -6px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid #f45a06; content: ""; }
+}
+/* 3) About numbers: smooth count-up feel */
+html body .ab-stats b { font-variant-numeric: tabular-nums; }
