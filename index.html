@@ -242,6 +242,27 @@ body.wbx-lock{overflow:hidden}
     margin-right: -16px !important;
   }
 }
+/* ---- Hero: photo fills the full banner (no dark gaps) ---- */
+html body .bh .bh-slide-img {
+  object-fit: cover !important;
+  object-position: center center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  html body .bh .bh-slide-img { object-position: right center !important; }
+}
+
+/* Tablet / phone / "Desktop site" mode on phone */
+@media (max-width: 991.98px) {
+  html body .bh { padding-bottom: 16vw !important; }  /* was 26vw */
+  html body .bh .bh-slide-img {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
 </style>
 </head>
 <body class="balsam-page">
