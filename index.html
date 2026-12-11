@@ -242,26 +242,22 @@ body.wbx-lock{overflow:hidden}
     margin-right: -16px !important;
   }
 }
-/* ---- Hero: photo fills the full banner (no dark gaps) ---- */
-html body .bh .bh-slide-img {
-  object-fit: cover !important;
-  object-position: center center !important;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-/* Desktop */
-@media (min-width: 992px) {
-  html body .bh .bh-slide-img { object-position: right center !important; }
-}
-
-/* Tablet / phone / "Desktop site" mode on phone */
+</style>
+<style id="hero-fit">
+/* ==========================================================================
+   HERO (.bh) — responsive fit: photo fills the WHOLE hero (full width, no black gap),
+   text overlaid on a dark gradient. Tablet + phone (<= 991px).
+   ========================================================================== */
 @media (max-width: 991.98px) {
-  html body .bh { padding-bottom: 16vw !important; }  /* was 26vw */
-  html body .bh .bh-slide-img {
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
-  }
+  html body .bh { display: block !important; position: relative !important; min-height: 0 !important; padding: calc(var(--bh-hdr) + 28px) 0 clamp(70px, 16vw, 120px) !important; background: #14161a !important; overflow: hidden !important; }
+  html body .bh .bh-slides { order: 0 !important; position: absolute !important; inset: 0 !important; display: block !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; margin: 0 !important; overflow: hidden !important; }
+  html body .bh .bh-slides::before, html body .bh .bh-slides::after { display: none !important; }
+  html body .bh .bh-slide { position: absolute !important; inset: 0 !important; }
+  html body .bh .bh-slide-bg { display: block !important; position: absolute !important; inset: -10px !important; background-size: cover !important; background-position: 62% center !important; filter: blur(8px) brightness(.8) !important; }
+  html body .bh .bh-slide-img { position: absolute !important; inset: 0 !important; top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; max-width: none !important; object-fit: cover !important; object-position: 62% center !important; transform: none !important; }
+  html body .bh .bh-overlay { display: block !important; position: absolute !important; inset: 0 !important; z-index: 1 !important; background: linear-gradient(180deg, rgba(10,12,16,.82) 0%, rgba(10,12,16,.66) 45%, rgba(10,12,16,.42) 75%, rgba(10,12,16,.30) 100%) !important; }
+  html body .bh .bh-inner { order: 0 !important; position: relative !important; z-index: 3 !important; padding: 0 clamp(16px, 5vw, 40px) !important; }
+  html body .bh .bh-wave { z-index: 4 !important; height: clamp(40px, 12vw, 100px) !important; }
 }
 </style>
 </head>
