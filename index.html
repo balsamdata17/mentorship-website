@@ -21,11 +21,6 @@
     html body .pkg-c3 svg { width: 16.5cqw; height: 16.5cqw; }
     html body .pkg-circle p { color: #fff; }
   </style>
-  <style id="why-photo-mobile-fit">
-    @media (min-width: 576px) and (max-width: 991.98px) {
-      html body .wy-section .wy-photo { width: 100% !important; max-width: none !important; }
-    }
-  </style>
 <style id="hero-v91">
 /* ==========================================================================
    v9.1 — HERO (.bh): photo fully visible, text overlaid on the photo
@@ -230,6 +225,23 @@ html body .wb-photo:focus-visible{outline:3px solid #f45a06;outline-offset:-3px}
 @media (max-width:767.98px){.wbx{padding:64px 14px 22px}.wbx-fig img{border-radius:14px;max-height:calc(100vh - 220px)}.wbx-prev,.wbx-next{top:auto;bottom:18px;margin:0}.wbx-prev{left:calc(50% - 56px)}.wbx-next{right:calc(50% - 56px)}.wbx-fig figcaption{font-size:14px;margin-bottom:56px}}
 @media (prefers-reduced-motion:reduce){.wbx,.wbx-fig figcaption{transition:none}}
 body.wbx-lock{overflow:hidden}
+</style>
+<style id="why-photo-mobile-width">
+@media (max-width: 991.98px) {
+  html body .wy-section .wy-photo {
+    width: calc(100% + 44px) !important;
+    max-width: none !important;
+    margin-left: -22px !important;
+    margin-right: -22px !important;
+  }
+}
+@media (max-width: 575.98px) {
+  html body .wy-section .wy-photo {
+    width: calc(100% + 32px) !important;
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+  }
+}
 </style>
 </head>
 <body class="balsam-page">
