@@ -5368,3 +5368,78 @@ html body .footer-pro .fp-contact li { line-height: 1.3; }
   html body .pkg-banner-copy p { font-size: clamp(15px, 2.3vw, 18px) !important; max-width: 560px !important; }
   html body .pkg-banner-copy .pkg-eyebrow { font-size: clamp(12px, 1.9vw, 15px) !important; }
 }
+/* ==========================================================================
+   Responsive image-fit fixes (v1.0.2)
+   Goal: every photo shows its whole subject on phone, tablet, "Desktop site"
+   mode on a phone (~980px) and large desktop / ultra-wide monitors.
+   ========================================================================== */
+
+/* "Why choose Balsam" photo - tablet + phone (and phone "Desktop site" mode).
+   The source image is 850x900. The top ~15% is empty white space, so we keep
+   the bottom 760px of it (head to bottom edge): the full person, the laptop
+   and the orange swoosh are always inside the box - nothing is clipped on
+   the left, right or bottom. */
+@media (max-width: 991.98px) {
+  html body .wy-photo {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+    aspect-ratio: 850 / 760;
+    overflow: hidden;
+    border-radius: 22px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html body .wy-photo img {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+}
+
+/* Same safe behaviour for the About photos if they are added back to the page. */
+@media (max-width: 991.98px) {
+  html body .ab-photo { position: relative; width: 100%; max-width: 640px; margin-left: auto; margin-right: auto; aspect-ratio: 1115 / 901; overflow: hidden; border-radius: 22px; }
+  html body .ab-photo img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+}
+
+/* Ultra-wide screens (wider than the 2200px design stage): soften the hard
+   left/right edges of the photo sections so there is no visible seam. */
+@media (min-width: 2201px) {
+  html body .wy-photo {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 90%, transparent 100%);
+  }
+  html body .hw-stage {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+  }
+}
+
+/* ==========================================================================
+   v11 - "Who can benefit" cards identical to the design
+   - sharp 16:9 photos (assets/img/who-1..4.jpg are now cut from the design)
+   - icon circle: same size/position as the design, hangs over the photo edge
+   - no GPU-layer scaling / hover zoom that made the photos look blurry
+   ========================================================================== */
+html body .wb-photo { aspect-ratio: 348 / 196 !important; background: #eceae6 !important; }
+html body .wb-photo img {
+  object-fit: cover !important; object-position: center !important;
+  transform: none !important; backface-visibility: visible !important; -webkit-backface-visibility: visible !important;
+  image-rendering: auto; transition: none !important;
+}
+html body .wb-card:hover .wb-photo img { transform: none !important; }
+html body .wb-card { --wb-ic: clamp(80px, 31cqw, 140px); }
+html body .wb-card .wb-icon {
+  width: var(--wb-ic); height: var(--wb-ic);
+  top: calc(var(--wb-ic) / -2 - 2.3cqw); left: 6.5cqw;
+  border: 0; background: #fff; box-shadow: 0 8px 22px rgba(23,25,29,.12);
+}
+html body .wb-card .wb-body { padding-top: calc(var(--wb-ic) / 2 - 2.3cqw + 18px); }
