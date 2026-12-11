@@ -253,11 +253,15 @@ body.wbx-lock{overflow:hidden}
   html body .bh .bh-slides { order: 0 !important; position: absolute !important; inset: 0 !important; display: block !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; margin: 0 !important; overflow: hidden !important; }
   html body .bh .bh-slides::before, html body .bh .bh-slides::after { display: none !important; }
   html body .bh .bh-slide { position: absolute !important; inset: 0 !important; }
-  html body .bh .bh-slide-bg { display: block !important; position: absolute !important; inset: -10px !important; background-size: cover !important; background-position: 62% center !important; filter: blur(8px) brightness(.8) !important; }
-  html body .bh .bh-slide-img { position: absolute !important; inset: 0 !important; top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; max-width: none !important; object-fit: cover !important; object-position: 62% center !important; transform: none !important; }
-  html body .bh .bh-overlay { display: block !important; position: absolute !important; inset: 0 !important; z-index: 1 !important; background: linear-gradient(180deg, rgba(10,12,16,.82) 0%, rgba(10,12,16,.66) 45%, rgba(10,12,16,.42) 75%, rgba(10,12,16,.30) 100%) !important; }
+  html body .bh .bh-slide-bg { display: none !important; }
+  html body .bh .bh-slide-img { position: absolute !important; inset: 0 !important; top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; max-width: none !important; object-fit: contain !important; object-position: center center !important; filter: blur(1.5px) brightness(.9) !important; transform: scale(1.5) !important; transform-origin: center center !important; }
+  html body .bh .bh-overlay { display: block !important; position: absolute !important; inset: 0 !important; z-index: 1 !important; background: linear-gradient(180deg, rgba(10,12,16,.20) 0%, rgba(10,12,16,.08) 55%, rgba(10,12,16,.16) 100%) !important; }
   html body .bh .bh-inner { order: 0 !important; position: relative !important; z-index: 3 !important; padding: 0 clamp(16px, 5vw, 40px) !important; }
   html body .bh .bh-wave { z-index: 4 !important; height: clamp(40px, 12vw, 100px) !important; }
+}
+@media (max-width: 575.98px) {
+  html body .bh .bh-slide-img { filter: blur(1.5px) brightness(.9) !important; transform: scale(2.1) !important; transform-origin: 56% 38% !important; }
+  html body .bh .bh-inner { transform: translateY(clamp(52px, calc(122px - 17.5vw), 64px)) !important; }
 }
 </style>
 </head>
@@ -286,7 +290,6 @@ body.wbx-lock{overflow:hidden}
     <section class="bh" aria-label="Business growth mentorship">
       <div class="bh-slides" id="bh-slides">
         <div class="bh-slide is-active">
-          <div class="bh-slide-bg" style="background-image:url('assets/img/hero-mentor.jpg')" aria-hidden="true"></div>
           <img class="bh-slide-img" src="assets/img/hero-mentor.jpg" alt="Two business professionals in a mentoring conversation" width="1344" height="768" fetchpriority="high">
         </div>
       </div>
