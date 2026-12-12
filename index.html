@@ -1040,6 +1040,13 @@ body.wbx-lock{overflow:hidden}
   prep(); window.addEventListener('load', prep);
 })();
 </script>
+<script>
+/* MOBILE ONLY (<=575px): show the next sections as soon as they enter the screen, so no blank white gap under the banner */
+(function(){if(!window.matchMedia||!matchMedia('(max-width: 575.98px)').matches)return;
+function f(){document.querySelectorAll('[data-aos]').forEach(function(e){e.setAttribute('data-aos-offset','0')});}
+document.addEventListener('DOMContentLoaded',function(){f();setTimeout(f,0);});
+window.addEventListener('load',function(){f();setTimeout(function(){f();if(window.AOS&&AOS.refreshHard)AOS.refreshHard();},300);});})();
+</script>
 </body>
 
 </html>
